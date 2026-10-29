@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Citywave</string>
+    <string name="playback_channel">正在播放</string>
+</resources>

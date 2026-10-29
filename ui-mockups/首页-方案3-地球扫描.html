@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Citywave 首页 · 方案 3 经纬网格地球 + 扫描弧</title>
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<div class="screen">
+  <div class="bg"></div>
+  <div class="bg-glow-blue"></div>
+  <div class="bg-glow-warm"></div>
+  <div class="bg-arc bg-arc-1"></div>
+  <div class="bg-arc bg-arc-2"></div>
+
+  <div class="inner">
+    <!-- 顶栏 -->
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-ring"></div>
+        <div class="logo-name">Citywave</div>
+      </div>
+      <div class="grow"></div>
+      <div class="circle cir-415"><i class="ico ico-mag"></i></div>
+      <div class="gap-075"></div>
+      <div class="circle cir-415"><i class="ico ico-gear"></i></div>
+      <div class="clock">
+        <div class="clock-time">21:40</div>
+        <div class="clock-date">10月29日 星期三</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-kicker">现在听什么？</div>
+          <div class="hero-title">随机听</div>
+          <div class="hero-meta">
+            <i class="ico ico-pin"></i>
+            <span class="txt">全世界</span>
+          </div>
+          <div class="hero-hint">按确定，随机落一个台</div>
+
+          <div class="hero-controls">
+            <div class="slot">
+              <div class="btn btn-glass btn-fav"><i class="ico ico-heart"></i></div>
+              <div class="slot-label">收藏</div>
+            </div>
+            <div class="slot">
+              <div class="play-wrap">
+                <div class="btn btn-play"><i class="ico ico-play"></i></div>
+              </div>
+              <div class="slot-label hot">播放</div>
+            </div>
+            <div class="slot">
+              <div class="btn btn-glass btn-next"><i class="ico ico-next"></i></div>
+              <div class="slot-label">下一个</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案 3：经纬网格地球 + 扫描弧 -->
+        <div class="art" style="padding-right: calc(var(--u)*4.2);">
+          <div class="art-col">
+            <div class="globe-wrap">
+              <div class="globe-halo"></div>
+              <div class="globe">
+                <div class="grid">
+                  <span class="lat h100"></span>
+                  <span class="lat h080"></span>
+                  <span class="lat h055"></span>
+                  <span class="lat h025"></span>
+                  <span class="lat h000"></span>
+                  <span class="lon w100"></span>
+                  <span class="lon w070"></span>
+                  <span class="lon w038"></span>
+                  <span class="lon w010"></span>
+                </div>
+                <div class="sweep"></div>
+                <div class="sweep-edge"></div>
+                <!-- 电台分布点 -->
+                <i class="dot" style="left: 26%; top: 34%;"></i>
+                <i class="dot" style="left: 38%; top: 62%;"></i>
+                <i class="dot" style="left: 57%; top: 27%;"></i>
+                <i class="dot" style="left: 64%; top: 48%;"></i>
+                <i class="dot" style="left: 72%; top: 66%;"></i>
+                <i class="dot" style="left: 44%; top: 44%;"></i>
+                <i class="dot" style="left: 30%; top: 74%;"></i>
+                <i class="dot" style="left: 68%; top: 80%;"></i>
+                <i class="dot hot" style="left: 33%; top: 46%;"></i>
+              </div>
+              <div class="dot-label" style="left: 33%; top: 33%;">中国 · 1,605</div>
+            </div>
+            <div class="art-caption">正在扫描全球 · 33,583 个电台</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- 快捷入口 -->
+      <div class="quick">
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(255,105,71,0.94), rgba(255,105,71,0.69));">
+            <i class="ico ico-play" style="width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);background:#fff;"></i>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">随机听</div>
+            <div class="qsub">在全世界发现新的声音</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(62,123,250,0.94), rgba(62,123,250,0.69));">
+            <i class="ico ico-heart" style="width:calc(var(--u)*2.1);height:calc(var(--u)*1.95);background:#fff;"></i>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">我的收藏</div>
+            <div class="qsub">收听你喜欢的电台</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(53,192,139,0.94), rgba(53,192,139,0.69));">
+            <div style="width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;border:2px solid #fff;position:relative;">
+              <div style="position:absolute;inset:26%;border-radius:50%;border:2px solid #fff;"></div>
+            </div>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">探索国家</div>
+            <div class="qsub">发现全球各地的电台</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+      </div>
+
+      <!-- 热门国家 -->
+      <div class="hothead">
+        <h2>热门国家</h2>
+        <div class="grow"></div>
+        <div class="pill">全部国家</div>
+      </div>
+      <div class="hottiles">
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/cn.png" alt="CN">
+          <div class="tile-texts"><div class="tile-name">中国</div><div class="tile-count">1.6K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/us.png" alt="US">
+          <div class="tile-texts"><div class="tile-name">美国</div><div class="tile-count">4.5K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/de.png" alt="DE">
+          <div class="tile-texts"><div class="tile-name">德国</div><div class="tile-count">2.9K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/fr.png" alt="FR">
+          <div class="tile-texts"><div class="tile-name">法国</div><div class="tile-count">2.0K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/gb.png" alt="GB">
+          <div class="tile-texts"><div class="tile-name">英国</div><div class="tile-count">1.3K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tag">方案 3 · 经纬网格地球 + 扫描弧</div>
+</div>
+</body>
+</html>
