@@ -1,6 +1,7 @@
 package com.fm.citywave.ui.cities
 
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -31,6 +32,7 @@ class CitiesScreen(private val shell: Shell, private val cc: String) : Screen("c
     private lateinit var previewTitle: TextView
     private lateinit var previewBox: LinearLayout
     private lateinit var listFoot: TextView
+    private val previewRows = ArrayList<View>()
     private var focusedPos = 0
 
     override fun build(): View {
@@ -142,11 +144,17 @@ class CitiesScreen(private val shell: Shell, private val cc: String) : Screen("c
         previewTitle.text = "${city.name} · ${city.n} 个电台"
         val indices = shell.repo.cityStations(cc, city.index)
         previewBox.removeAllViews()
+        previewRows.clear()
         // 右侧面板高度固定：一屏只放 4 行，多出来的用「还有 N 个」带过，
         // 否则最后一行会被面板底边切掉一半。
         val room = 4
         indices.take(room).forEach { idx ->
-            previewBox.addView(previewRow(shell.repo.station(idx)), LinearLayout.LayoutParams(
+            val row = previewRow(shell.repo.station(idx)) {
+                // 遥控器在预览行上按确定：直接播这个台，队列就是本城市这一组
+                shell.playStation(shell.repo.station(idx), indices)
+            }
+            previewRows.add(row)
+            previewBox.addView(row, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Ui.u(ctx, 4.3f)
             ).apply { bottomMargin = Ui.u(ctx, 0.55f) })
         }
@@ -158,12 +166,12 @@ class CitiesScreen(private val shell: Shell, private val cc: String) : Screen("c
         }
     }
 
-    private fun previewRow(st: Station): View = LinearLayout(ctx).apply {
+    private fun previewRow(st: Station, onClick: () -> Unit): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = Ui.glass(ctx, 1.15f, topAlpha = 0x12, bottomAlpha = 0x0A, border = false)
-        isFocusable = false
         setPadding(Ui.u(ctx, 0.85f), 0, Ui.u(ctx, 0.85f), 0)
+        Ui.attachFocus(this, 1.15f, scale = 1.015f)
+        setOnClickListener { onClick() }
         val flag = Ui.FlagBox(ctx).apply {
             layoutParams = LinearLayout.LayoutParams(Ui.u(ctx, 2.1f), Ui.u(ctx, 1.45f))
         }
@@ -201,6 +209,43 @@ class CitiesScreen(private val shell: Shell, private val cc: String) : Screen("c
                 val row = (holder?.itemView as? FrameLayout)?.getChildAt(0)
                 row?.requestFocus()
             }
+        }
+    }
+
+    /**
+     * 左右键把左侧城市列表和右侧电台预览串起来：
+     * 在左边按右 → 落到右边的第一行电台；在右边按左 → 回到当前城市。
+     * 上下键仍旧交给 RecyclerView / 面板自己处理。
+     */
+    override fun onKey(event: KeyEvent): Boolean {
+        if (event.action != KeyEvent.ACTION_DOWN) return false
+        return when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_RIGHT -> when {
+                listRv.findFocus() != null -> focusPreviewFirst()
+                // 已经在右侧预览里，右边没有去处，吞掉这次按键
+                previewBox.findFocus() != null -> true
+                else -> false
+            }
+            KeyEvent.KEYCODE_DPAD_LEFT -> if (previewBox.findFocus() != null) {
+                focusCityList()
+                true
+            } else {
+                false
+            }
+            else -> false
+        }
+    }
+
+    private fun focusPreviewFirst(): Boolean {
+        val row = previewRows.firstOrNull { it.isShown } ?: return false
+        row.requestFocus()
+        return true
+    }
+
+    private fun focusCityList() {
+        listRv.post {
+            val holder = listRv.findViewHolderForAdapterPosition(focusedPos) ?: return@post
+            ((holder.itemView as? FrameLayout)?.getChildAt(0))?.requestFocus()
         }
     }
 
@@ -245,8 +290,10 @@ class CitiesScreen(private val shell: Shell, private val cc: String) : Screen("c
                 layoutParams = LinearLayout.LayoutParams(Ui.u(ctx, 1.35f), Ui.u(ctx, 1.35f))
                     .apply { leftMargin = Ui.u(ctx, 0.7f) }
             })
-            Ui.attachFocus(row, 1.2f, scale = 1.01f) {
-                onFocus(holder.bindingAdapterPosition.takeIf { it >= 0 } ?: position)
+            // 只在「获得焦点」时刷新右侧预览：失去焦点时也刷新会把刚拿到焦点的
+            // 预览行整批销毁，结果就是按右键后焦点凭空消失。
+            Ui.attachFocus(row, 1.2f, scale = 1.01f) { has ->
+                if (has) onFocus(holder.bindingAdapterPosition.takeIf { it >= 0 } ?: position)
             }
             row.setOnClickListener {
                 onClick(holder.bindingAdapterPosition.takeIf { it >= 0 } ?: position)
