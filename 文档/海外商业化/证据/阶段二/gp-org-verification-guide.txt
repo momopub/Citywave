@@ -1,0 +1,53 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+Set up your developer accountDownload our organization verification guide
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Download our organization verification guide
+
+In July 2023, we announced a policy update which requires all developers on Google Play to complete a verification process. 
+
+Our experience verifying developers has shown us that organizations face unique challenges. That's why we've developed this comprehensive guide tailored to their needs.
+
+If you're part of an organization and want to better understand the verification process for accounts created before September, 2023, you can download the guide below for a step-by-step walkthrough. Click on a link to view and download a PDF in that language.
+
+Chinese (Simplified)
+English (United States)
+Japanese
+Korean
+Portuguese (Brazil)
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Set up your developer account
+Developer account registration payment methods and receipts
+Choose a developer account type
+Contact information requirements for developer accounts
+View and manage your developer account information (for Play Console Requirements-verified accounts)
+Verifying your Play Console developer account (for accounts created before September, 2023)
+Verify your developer identity information
+Download our organization verification guide
+Add developer account users and manage permissions
+Create and manage your Account Group
+Export a list of users with account access
+Create or update your developer profile
+Required information to create a Play Console developer account
+Keeping your developer account information up to date
+Manage email recipients
+Update developer identity details managed by a Google payments profile
+Trader status declaration
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

@@ -1,0 +1,42 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+Order & payout managementUpdates to refund protection and chargeback cost responsibility
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Updates to refund protection and chargeback cost responsibility
+
+Google Play is committed to continuously strengthening the protection of the platform. In 2025, Google Play successfully prevented US$3.4B of fraud and abuse. In 2026, we are implementing additional enhanced guardrails and fraud detections to reduce potential refund abuse, further protecting users and developers on Google Play.
+
+Additionally, to align with industry standards, Google Play and developers will begin sharing chargeback costs for orders placed after August 3, 2026. Chargebacks are disputes initiated by users directly with their financial institutions. When a chargeback occurs, the costs is split as follows:
+
+Developer responsibility: The purchase price (less Play's service fee) and the associated chargeback fees from the financial institution.
+Google Play's responsibility: We will continue to cover the service fee cost for that transaction.
+
+To help you take an active role in managing chargebacks ahead of these changes taking effect, a new optional Review Refund API is now available. This lets you to share key transaction information with Google Play - such as order delivery state and item consumption status. With this information, Google Play can better identify and contest illegitimate chargebacks on your behalf.
+
+These changes, taken together, better protect the integrity of the ecosystem and allow Google Play and developers to work together to help prevent fraud and abuse.
+
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Order & payout management
+Create sales for paid apps
+Manage your app's orders and issue refunds
+Order processing and payouts
+Wire transfer payouts
+Updates to refund protection and chargeback cost responsibility
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

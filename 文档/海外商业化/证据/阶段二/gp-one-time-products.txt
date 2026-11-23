@@ -1,0 +1,64 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+In-app and one-time productsIn-app productsCreate an in-app product
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Create an in-app product
+You are viewing information about in-app products which are now referred to as one-time products. For the corresponding one-time product information, see Overview of one-time products
+From May 19, 2025, you'll no longer be able to Import or Export products using CSV files in Play Console. You'll still be able to:
+bulk manage products using the Publishing API
+individually manage products using Play Console
+
+Using Google Play's billing system, you can offer in-app products that charge users on a one-time basis. In-app products can include items like virtual goods (for example, game levels or potions) and premium services within your app on Google Play.
+
+You can also create a subscription, which charges users on a recurring basis.
+
+Important: Google Play Developer Program Policies and service fees apply to both in-app products and subscriptions.
+
+Availability
+
+If you're in a supported location for merchant registration, you can use Google Play's billing system.
+
+If you’re in a supported location and want to start using Google Play's billing system features in your apps, set up a payments profile and learn about setting up Google Play's billing system on the Android Developers site.
+
+To be available for purchase, an in-app product needs to be active and its app needs to be targeted to the user's country or region. An in-app product will be available for purchase as long as it's active, even if its app is unpublished. You must deactivate an in-app product if you don't want it to be available.
+
+If you’re using a test account, go to the Android Developers site to learn more about testing your Google Play Billing Library integration.
+
+After you create an in-app product, it’s available for users running the latest version of Google Play Store.
+
+Note: This Play Console availability may make the SKU available for users to purchase directly from Games Home in the Play Store – rather than from within your app – as part of the Cart Abandonment Reminder feature, which nudges users to complete previously abandoned purchases. (Learn more about purchases made outside your app here.) This feature is on by default for all developers.
+
+To opt your app out of the Cart Abandonment Reminder feature, please submit this form.
+
+ 
+Required permissions
+
+To offer an in-app product, you need to declare the com.android.vending.BILLING permission in your app’s APK manifest file. If you distribute your app globally, you can still publish apps that use com.android.vending.BILLING permission in all countries.
+
+Create in-app products
+Create a single in-app product
+Create a batch of multiple in-app products
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+In-app products
+Create an in-app product
+Understand in-app product types and catalog considerations
+Run price experiments to optimize one-time product prices
+Promotional content for in-app and in-game events and featured products
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

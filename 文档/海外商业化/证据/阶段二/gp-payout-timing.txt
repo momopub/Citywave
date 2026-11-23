@@ -1,0 +1,63 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+Payments settingsEnter merchant tax information
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Enter merchant tax information
+Please select your country from the drop-down menu below. Please note that content will be specific to the country you select.Other
+
+To get timely merchant payouts from Google, make sure that you enter the tax information below to your payments profile.
+
+You must submit the Certificate of Foreign Status form (W-8BEN) to the United States Internal Revenue Service (IRS).
+Legal business name
+Individuals and sole proprietors: Enter your legal first and last name.
+Corporations, partnerships, and LLCs: Enter the full company name.
+Enter or change your tax information
+
+To enter or change your tax information, follow these steps:
+
+Sign in to Play Console.
+Go to Manage account > Play apps settings > Monetization settings > Payments profile.
+Find '[your country] tax info' and click Edit.
+To enter or edit your tax info, click Add tax info or Update tax info.
+Answer the questions and click Submit to submit the Certificate of Foreign Status (W-8BEN) to the IRS from within your payments profile.
+Click Save.
+Request year-end tax forms
+To request a copy, submit a revision, or void a year-end tax form, submit a year-end tax form request.
+We don't accept year-end tax form requests for the most recently completed tax year before certain dates:
+US-based (1099-MISC or 1099-K): Submit on or after February 5 of the current year.
+Non-US-based (1042-S): Submit on or after March 15 of the current year.
+You can request revisions or copies of year-end tax forms for historical years at any time by submitting a year-end tax form request.
+
+For Google Play or Chrome Web Store developers with payments issues, please visit this help center article in order to receive payments support.
+
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Payments settings
+Create a payments profile
+Resolve payments profile setup issues
+Update public-facing information
+Enter merchant tax information
+Change or remove a merchant bank account
+Enter merchant bank account information
+Verify bank account
+Tax rates and value-added tax (VAT)
+Frequently asked questions
+Find your Merchant ID
+Merchant guidelines
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

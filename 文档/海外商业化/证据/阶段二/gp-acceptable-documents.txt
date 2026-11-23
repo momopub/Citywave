@@ -1,0 +1,105 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Google Play Developer Verification: Required documents by country and region
+
+Google provides translated versions of our Help Center, though they are not meant to change the content of our policies. The English version is the official language we use to enforce our policies. To view this article in a different language, use the language drop down at the bottom of the page.
+
+In July 2023, we announced a policy update requiring all Google Play developers to verify their identity. For Organization accounts, this involves providing personal identity documents for the account owner or an authorized representative, along with official organization documents such as a certificate of incorporation or a VAT registration certificate.
+
+As part of the verification process, you'll need to link a payments profile to your developer account. This allows us to collect and verify information about your organization, including its legal name, address, and associated D-U-N-S number.
+
+The specific identity documents required depend on your geographic location, determined by the country or region in your payment profile.
+
+It's critical that all submitted documents match the information in your payment profile exactly, including:
+
+Personal identification details
+Organization name (for Organization accounts)
+Address information
+
+If you notice any mismatches between your documents and payment profile, you can update your payment profile information during the verification task.
+
+For a complete list of accepted documents for your location and account type, please see below.
+
+Important: Submitting unsupported documents is the primary reason for developer verification failures, and providing modified or fake documents can lead to the immediate removal of your account and apps. 
+
+When submitting a government-issued photo ID, ensure that:
+
+The ID is valid (not expired)
+The image is in color, not black and white
+The image is clear and well lit
+The image should not be a photocopy
+
+Please visit here to learn about the specific identity documents required, which depend on your geographic location.
+
+Personal data and documents will not be shared with any third party, as per the Google data protection policy.
+
+EEA and UK document requirements
+
+No data in the ID can be blocked. This is due to European law that requires that payment providers to take steps to verify the identities of their customers. Google Payments Ireland Ltd is a regulated payments firm and has obligations under the EU Anti-Money Laundering Directive. It has designed procedures to comply with those requirements while protecting and respecting the confidentiality of your personal information (please see our Privacy Policy for reference) as well as to ensure that Google services are being used properly and in accordance with Terms of Service.
+
+Acceptable documents by location
+Japan
+
+Organizations are required to provide 2 different types of documentation for developer verification: organization registration documents and a government-issued photo ID from an authorized representative of the organization. 
+
+In the event of a Government organization you may submit a document with your government’s letterhead as a form of proof if the above business documents are not available.
+
+Acceptable documents include:
+
+Registration documents:
+
+Certificate of incorporation or registration
+Extract from tax agency
+Tax clearance certificate
+
+Only for government departments and agencies: an official letter including full name, address and date
+
+Note: A sole proprietor can verify as an organization by submitting their Opening/Closing Notification of a Private Business.
+
+Authorized representative’s government-issued photo ID:
+
+Passport
+Identification card
+Driving license
+Permanent residence card
+
+An authorized representative is anyone who has the legal authority to represent the organization (for example, CEO, director, legal representative). The government-issued photo ID can be issued in any country.
+
+Individuals must submit a Japanese government-issued photo ID and proof of address document as part of the verification program. Acceptable ID documents include:
+
+Passport
+Driver's license
+Residence card
+
+Address documents must list the individual's name and address as it appears on their profile. Acceptable address documents include:
+
+Government issued photo ID with address listed
+Utility bill for electricity, water, gas, internet, cable TV
+Insurance statement (home insurance, health insurance, and so on)
+Credit card or bank statement
+
+To be considered valid, your proof of address must also meet the following requirements:
+
+Full name (the name in the payments profile needs to match exactly the name in the document)
+Complete address (the address in the payments profile needs to match exactly the address in the document)
+Date of issue (issued within the last 90 days)
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

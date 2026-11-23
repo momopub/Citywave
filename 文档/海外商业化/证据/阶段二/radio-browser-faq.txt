@@ -1,0 +1,245 @@
+RadioBrowser
+Apps
+GeoMap
+By popularity
+By category
+Contribute
+Help
+EN
+de1
+🇩🇪
+FAQ
+
+This FAQ will grow as time goes by. Every question you ask in emails will get added here.
+
+General questions
+How can stations be changed/deleted?
+
+Because of vandalism (please see the discussion on GitHub.) there is no simple way of changing stations. (at least not as simple as for adding stations)
+
+Stations can currently only be changed the following 2 ways:
+by the stream owner by adding http headers as described here or
+by adding entries to this Gitlab project
+Is there a map of the servers?
+Yes, at api.radio-browser.info/net.html
+Are there more detailed stats of this service?
+Yes, at stats.api.radio-browser.info
+I want to use the radio-browser API in my own app/program.
+It is completely free. Free as in Beer/chocolate :)
+Just go to api.radio-browser.info and read the docs. It is easy and has examples.
+May I download a backup of the database?
+Yes, a daily export (JSON) with all the non-dynamic fields is placed at backups.radio-browser.info and latest. The raw backup of the database has been discontinued because it grew too big and is not easy to handle. I am working also on a simple import that does recognize this format for new server installations. The JSON format can also be used from other scripts more easily than the sql.gz files.
+How can I help?
+I want to help, I am a programmer
+You can fork the backend or the frontend (this page) on GitHub. I accept pull requests. You can also discuss new features on the issue board.
+I want to help, I am a designer
+I really appreciate any help with design of this page. I did my best, but i am really not good at design :) You can go to GitLab or send me a mail.
+Everything about Money
+What costs does radio-browser currently incur?
+Servers to keep radio-browser alive currently do cost the following:
+NAME	TYPE	COST/YEAR	PROVIDER
+de2.api.radio-browser.info	API Server	€ 54,6	Hetzner
+fi1.api.radio-browser.info	API Server	€ 54,6	Hetzner
+www.radio-browser.info	Website	€ 0,00	Netlify (opensource sponsoring)
+api.radio-browser.info	Website	€ 0,00	Netlify (opensource sponsoring)
+docs.radio-browser.info	Website	€ 0,00	Netlify (opensource sponsoring)
+*.radio-browser.info	DNS	€ 46,88	domaindiscount24
+*.stream-meta.info	DNS	€ 46,88	domaindiscount24
+		
+	
+	SUM	€ 202,96	-> ~ € 17 per month
+		
+	
+How much money does radio-browser make?
+radio-browser and especially my person does NOT make any money with this project. I see this as my hobby and hobbies cost money. Other people have hobbies that are more expensive, so it is ok for me. This project will always be free of charge and free as in opensource. That is why I released all software that is used to run this project with a free an open license.
+How to make a donation?
+A donation (one time OR repeating) can be made easily over https://ko-fi.com/segleralex
+Automatic station check
+Why is my click not counted?
+Only one click per IP address per station a day is counted. Some people click their favorite stations hundreds of times every day by using the programmers API, so I had to add this restriction. IP addresses that did the click are kept for this purpose for 24 hours.
+How often is every station checked?
+Every station is checked once every 24 hours.
+In what order are the stations checked?
+The stations not checked for the longest time are checked first.
+Why are some stations marked as broken even when they are not?
+This can have multiple causes:
+Legal restrictions:
+There may be some countries which have legal restrictions prohibiting your favorite stations from broadcasting worldwide. It has to be possible to connect to them from my server located in Germany.
+High Costs:
+Some others would allow global broadcast but let the stations pay huge amounts of money to copyright owners if they want to do that. Please talk to your station or your local political representatives to ensure the freedom of global broadcasting.
+Status not up to date:
+Sometimes streams go down for some time. If the automatic check happens to be there at this exact time, they will be marked as broken. It will take some time that this station is checked again and marked as usable.
+Bugs:
+My program has a BUG :) If you think that is the case, please drop me a note or if you are a programmer, fix it on GitHub.
+When will stations get deleted?
+There are two cases in which stations will get deleted automatically:
+New stations that never worked will get deleted after 2 days.
+Stations that worked at some point, but have not been working for at least 6 days now will get deleted.
+Caches
+What is cached?
+The list of tags and the list of languages are calculated from the data. They are refreshed every 300 seconds.
+Most generated output of the api is cached 60 seconds in its entirety. It uses an external cache software (like redis, memcached) for that.
+Project structure
+Current structure
+I keep multiple servers that use federation online. I call them first level servers. Stations can be added to any one of the first level servers and will be distributed among them. Also stream check information and click statistics is distributed among them.
+How do I get a list of first level servers?
+You have to do the following steps:
+Do a DNS lookup of all.api.radio-browser.info for all IP addresses. It will always return all available first level servers.
+Filter out doubles
+Do a reverse lookup for all remaining IPs.
+Add "https://" in front of each of them.
+Randomize the list and choose the first one as base url. If a request fails continue to the next server in your list.
+This steps will ensure that the users of your app will always have a working connection to a server. There are example implementations at api.radio-browser.info.
+Do all radio-browser servers support IPv6?
+In short: YES.
+If you have any problems, please contact me.
+Do all radio-browser servers support HTTP/2?
+In short: YES.
+If you have any problems, please contact me.
+I want to set up my own radiobrowser API server. How do I do that?
+Use the git project at radiobrowser-api-rust which powers the new first level servers. It will automatically mirror the main servers because it supports federation. This is probably your easiest bet.
+Does radio-browser have some kinds of federation network?
+YES, the new API radiobrowser-api-rust does have federation.
+This means that changes on one server will automatically be pulled from all the other servers and incorporated into their data. Consistency is kept by giving each change a distinct unique ID (UUID)
+How does federation work?
+Every server keeps a station change history including all additions and changes. This can be pulled from other servers as a full version or as a differential from the state they already have. Each server also keeps a history of station checks, which can also be pulled in a similiar fashion.
+
+Some servers do checks themselves, so there are multiple sources of checks from different countries. Checks from multiple sources for one station are combined into a majority vote (offline/online) state.
+Project components
+radiobrowser-api-rust
+Language: RUST
+Provide API for multiple first level servers at
+fi1.api.radio-browser.info
+de2.api.radio-browser.info
+radiobrowser-web-angular
+Language: HTML, Javascript, Typescript, Angular 12
+Basic web page to list, play and add stations. Communicate to radiobrowser-api through REST requests.
+api.radio-browser.info
+Language: HTML, Javascript
+Basic head page for api docs at api.radio-browser.info
+av-stream-check
+Language: Rust
+Type: Library
+Repository: crates.io
+Dependency: playlist-decoder
+Library that checks audio and video streams and extracts metadata.
+website-icon-extract-rust
+Language: Rust
+Type: Library
+Repository: crates.io
+Library that extracts links to icons for a given website url if it is provided in meta information of the website.
+icecast-stats
+Language: Rust
+Type: Library
+Repository: crates.io
+Library that extracts information from streaming servers.
+playlist-decoder
+Language: Rust
+Type: Library
+Repository: crates.io
+Library that decodes various playlist formats (M3U,PLS,XSPF)
+Future plans for radio-browser
+There are plans to improve radio-browser even further. These are just the biggest things on my mind. More are on the issue pages on GitHub and there is also the place where you can add your ideas and discuss them with others. The main goal of radio-browser was always and will always be to make it as AUTOMATIC and as SIMPLE to use and as OPEN as possible. If there is a sensible way to make it automatic then we should at least think about it. With this in mind the following points should give you an idea about the main direction of the project.
+Short term
+Extract more meta information from stream (country, language, ...). A good starting point would be www.stream-meta.info. This should then be used to allow stream owners to override information in the database for their own streams. They know best what their own streams are, where they are located, what the language spoken is etc.. This just extends an already existing way of providing metainformation. Overriding database information will be an opt-in for stream owners. This is because at the moment a lot of streams do have wrong or empty metainformation fields.
+Automatically delete streams that have the same link or do have the same resolved link to clean up the database. Always keep the oldest one to ensure that it is not possible to circumvent the edit-block for streams.
+Mid term
+Promote adding of more meta information to the streams out there so they can be updated from the stream owners themselves. Document how to add metainformation on software that stream owners use.
+To make this easier for them it should also be promoted to software projects for streaming audio and video (like icecast, shoutcast) to add more metainformation fields (like language, country, ..).
+Long term
+It should be easier to add streams to the list just by adding the webpage of the stream. The idea is that radio-browser should act more like a web-crawler than now by searching a given web page for usable streams. This would make it much easier for users who do not know what stream urls are to add them to the database.
+History
+
+A little history of radio-browser for the overly interested reader ;) One day I browsed through the still open tickets of the frontend github projects and somebody wished for this. This made me think about the past and I think I am now at this age .. :)
+
+Some dates may be not completely accurate, but I do not remember things by date so I had to search through the repositories. I may have started sooner on some projects but commited them to github only later. I gave a link to the source, if there is one.
+
+First steps - rhythmbox-icecast (Aug. 2009 - Sep. 2009)
+
+The history of radio-browser.info goes back to my university days and it was a very different project at that time. I always liked listening to online radio while programming and studiing while using linux. There were some players for radio in linux. StreamTuner was an interesting tool, but it did not have the stations I wanted to listen to. I also disliked it to be a separate program, which made the user need to import the stream in her/his favourite music player, which was rhythmbox at the time for me.
+
+I thought it should be simple to augment rhythmbox with a plugin and I knew the icecast directory as a first simple start. It was xml based so I tried to write a plugin for rhythmbox myself that would allow basic searching and playing of streams from icecast. Why the first version on my homepage was 2.0 I was actually not able to remember :) But I assume there was an attempt before which version 2.0 broke compatibility to.
+
+More sources - rhythmbox-radio-browser, Github (Sep. 2009 - Jun. 2011)
+
+Not short after starting rhythmbox-icecast I found that having only one source of streaming data is not really cool. There were a lot of sources out there and I tried to add more of them. So I decided to change the name to rhythmbox-radio-browser and added the shoutcast directory as a source to the plugin.
+
+The thing I was missing was to have a central list of my favourite streams that I could not find in icecast or shoutcast directories. They just did not have streams of real over the air stations from my local area. There were streams on their respective websites but I did not always want to first search stations in the searching machine of my choice, find a stream on their website, and press play. It would be much nicer to just have a list of streams in a single place to search and switch streams much easier and faster. So I created an xml file with a list of my favourite streams and put it on my own webservice, so also other people could benefit from it. The plugin would then download this xml file as a third source of information.
+
+Community support - (Nov. 2009)
+
+Arround version 1.8 I think (I actually had to look it up in the history :) ) I put my knowledge of PHP together and finally found a free PHP service online. At least I think it was free, I did not have a credit card at the time to make internet payments, and as a student money was always short. It was bplaced.net if anybody can remember and it was good enough to have a very basic webservice running that generated xml that the rhythmbox plugin could ingest.
+
+I do not have sources from that time, at least I did not find any on github. The first commit of the PHP backend goes back to Mar. 2016. Maybe I did not keep the sources of that time because they were not much to look at ;)
+
+For hosting I moved to all-inkl.com after some time, I am not sure when anymore. It was always key to stay as cheap as possible, something like start and forget was the idea. Searching cheap alternatives I did regularly which brought me to netcup.de and I am still a happy customer. (I did not get any money for this links, it was just interesting to think back)
+
+More apps are what the world needs - Radiodroid (Mar. 2015)
+
+The good thing about having an API is that you can use it in a lot of different places and something I liked to have was using the API inside the daily path to work or in the subway at night before sleep in bed (or even while sleeping :) ). And as with a lot of programming projects, it was about learning something new, how to create a simple app. I just really like programming :)
+
+I do not know when it happened but the good thing about having a public facing project like an app is, that a lot of people get to know you and are even willing to fill in some programming hours. So there are now some regular helpers that took the main load of maintaining radiodroid away from my shoulders and I could focus on the backend side again. Thank you a lot guys!
+
+Why RadioDroid2? Was there a Radiodroid1?
+Yes, but the only reason i changed the name to radiodroid2 was that i lost the signing key for google. This means you can never update your app again :( To all of you who might listen: "Make BACKUPS!!!!" :)
+
+APIs are the future - radiobrowser-api (Dec. 2015 - Jul. 2020)
+
+The initial PHP based website was now online for some years and it was still not really open. Not because I wanted it private but because I never planned for it to get this big. It was a really cool feeling when I first saw that people really added streams to it via the webpage. It was one of those very old school kind of php pages, that do everything in one php file, doing changes to the database and showing the poorly styled outcome to the user. Styling stuff was never my strong side, and I think it still shows ;) Practically no one knew that it even existed, I never did advertise it. I just put it out there, and some people found the rhythmbox plugin and used it. The API was also not documented so I was quite surprised when looking through the webserver logs I found that other people used the API. So somebody found it usefull enough to look at the code of the plugin, try to understand it and then use it in their own project. There the idea was born: I need to create a real API and more importantly DOCUMENT it :)
+
+Automatic librarian - commit (May 2016)
+
+The database grew steadily but many streams did not work anymore when trying to play them. Endpoints change and keeping up with it is a task only a few people wanted to do. The database got more crowded with unusable entries und less every day. I thought we live in the computer age, and still we are checking streams our selves. This needs to change.
+
+When looking at a internet stream you can see a few extra headers most of the time. They are added by the streaming software and date back to the big era of shoutcast. They set the standard, but they did never say it is one. You can read some basic things from them: i am an audio stream, this is my bitrate and name and some other stuff. Why not use them to find out if on the endpoint in the database there is still somebody listening for connections? Extracting some metainformation for display to the api user would then be just a nice byproduct. Of course not every stream did support this, but for most it was a good way and after going through a lot of edge cases I enabled the cronjob on the server, and all broken streams got deleted, without any user intervention. Now the database was usable again.
+
+Learning a new language - radiobrowser-api-rust (Jan. 2018)
+
+While I never had a huge love for PHP, the backend implementation in php worked quite good for a long time. It did not have a big need for maintenance and it was cheap in expenses but I always felt there are better solutions for APIs. Rust, a systems level programming language, is maybe not something people would see as the optimal platform for creating a web api, but the more I read about it and its positive attributes the more I wanted to use it for a project. Finally I laid the plan to use Node.JS to rest (pun intended) and started working on a basic reimplementation of radiobrowser-api.
+
+It took quite a while until I had most features ready and even then I did only deploy it as a second level server to the main server which still ran the PHP backend. I needed at least pull support for the older API so that every change anybody made on the main server did automatically replicate to the new deployment. At the time quite a few projects already used radio-browser.info as their backend, so I wanted to keep most endpoints the same to make migration easier later. The plan to run the new software at a different DNS name (*.api.radio-browser.info) had 3 reasons:
+
+I wanted to make different endpoints for every country as soon as federation would work
+Spliting the website from the webservice to 2 different DNS names was something I was thinking about for some time already. I should have done this sooner, when I started creating the second PHP backend which had a defined API.
+That way I could keep the old backend online while already testing the new one.
+Why can't we have nice things? - commit (Apr. 2018)
+
+A few hard days did lay behind me at that time. A lot of streams that had the highest vote count had been edited and their content had been changed in a way that their names were filled with hate against germany and german people. A lot of people tried to help, and in the end I had to disable editing and to revert to an older database snapshot. (Good thing to have daily backups) But what happened?
+
+One day I did find some streams had been changed. Their names were full of hate and some things were even legally problematic. Maybe I even got late to the party, this was going on for some days already. But other people had undone most damage already. I also started fixing streams manually. This continued on for some days. More and more people were annoyed because of this damage to the database. At some point a huge chunk of data got destroyed at once. It seemed a single attacker created a script to change streams in bulk. This made it even harder to fix streams for a relatively small number of people to fix streams again and again, when it is so easy to destroy the work of many hours in a few seconds.
+
+People tried even to reach out to the attacker by changing stream names to messages, so that the attacker may eventually read them. I was not involved in this, but in the end a friendly guy on the internet wrote me an email with the full story. They basically managed to open an anonymous chat channel to this guy and asked him about his motivations. He talked so the email stated a lot about stations with wrong information he did not like in radio-browser. (I know, strange isn't it? he complains about wrong information, but he does not help but break things even more.) Then he started talking more and more about a stream database he built and which did have more correct information. He also hinted at beeing willing to sell it. (now we are getting somewhere here, was this his real intention?) They could not convince him to stop destroying the database further, so when I read this mail I felt this was a point where something needed to be changed for radio-browser to be able to stay alive. And that fast!
+
+I disabled all editing and deleting endpoints of the api as a first step. A good thing I had started creating daily backups for radio-browser quite a while ago. I wrote some fixing scripts and could undo the damage in faster way. But I decided that edit would stay disabled until I have a good solution for this.
+
+Having an easy API makes it not only easy for good people to contribute, but also for others ;(
+
+Highly available - somewhere arround 0.6.0 (Jan. 2020)
+
+From the beginning I wanted to harden radiobrowser-api-rust against future load, make it ready for more and more people. But it took quite a while until I had a syncing mechanism that I did not hate. Syncing is still not perfect and there is are a few lines where I still not have a good solution yet, but for me syncing meant federation. I never did want to own the full stack and run the only servers. The idea was that everyone could start and run radio-browser backend on her/his infrastructure. This makes it much more resistant to internet problems.
+
+A downside to this all can still be felt today, there is no loadbalancer. A client has to find a suitable server itsself by looking at the dns. I liked the idea because dns is so bare bones that I could trust it at least to next atomic war and maybe even boyond. This of course makes implementation of clients harder, there is no single endpoint you call. There is an endpoint all.api.radio-browser.info which has IPs of all servers but it does not work for SSL. I use letsencrypt, which makes the deployment of a single server easy but there is no good and automatic solution if you want to give multiple servers the same dns name.
+
+But for me it was always about creating a good solution that will last, so I see radio-browser still in its infancy age. All this principles and freedoms are now enshrined on the main api documentation site api.radio-browser.info
+
+Being change that you crave - commit (Jan. 2021)
+
+This was a task that was long in the making, but finally I reached the goal: Making it possible for stream owners to change their own database entries. But how did I get here?
+
+I was never happy with disabling and later removing edit functionality completely but I did not have a better idea. Some people suggested creating logins, but getting through the hassle of user logins.. I really did not like that idea, also I thought it does not solve anything. Having a login does not make you a good person and I still wanted to keep the registering process if any open to all. No there had to be a better solution. Maybe there is an automatic way of doing things. Is there anyone in the equation who has the correct meta information for the stream and maybe also has an incentive to provide it? Then I thought that I already extract metainformation from the streams. Could I maybe extend that principle? The idea starting growing over time and I started by extending the (not really) existing standard which a lot of streams already implement. The result can be seen on www.stream-meta.info. Implementing it in the backend was almost easy then.
+
+I see a future where all streams do provide more metainformation and radio-browser gets more the role of a web-crawler. Just searching the web for streams and adding them to the database. It would index metainformation like the logo, language or geolocation of the stream. Stream owners would actually want to feed it complete information to make it easier to find their stream. People could point the crawler to new undiscovered places and even other people could then begin to build crawlers that may be better than radio-browser. But at that point radio-browser would have made the internet more open, more self descriptive and this would be far more important. Yeah I know there also would be a downside, the same there is with other crawlers: "search engine optimization", but at least it would be an open crawler, with open algorithms.
+
+Rethinking things
+
+There are more people out there that want to help with this database than stream owners that add metainformation to their streams.
+
+So I implemented a way for people to add changes / deletions to a list which I can then approve and in a semi automated way distribute to the servers. What I never wanted to implement is some kind of authentication. So using Gitlab as a platform to let people create MergeRequests which I may then accept seems to be the perfect fit. The data does then get deployed to Netlify (db.radio-browser.info) which does get pulled regularly (at least every 24 hours) from all of the radio-browser servers.
+
+I think creating a free account on gitlab is a low bar, and JSON is easy enough to understand if you look at the already existing files in the project.
+
+Higher availability through K8s (Jan. 2026)
+
+I was finally able to setup a cheap k8s cluster that is still dependable and scalable to keep up with the demand. It can now handle much higher load. I already saw requests >500k per hour without any problem. The next step is to scale up the database as well.
+
+Backups work a little bit different now, instead of the raw database dumps there are now JSON exports with all static fields. This was also needed to reduce the file size and make it simpler for people to actually use the data, not only as an import for their own servers but for many other use cases where you do not want to fiddle with SQL. I am working on a simple way to import this format into a new server installation.

@@ -1,0 +1,111 @@
+ A Singapore Government Agency Website
+
+Login for
+
+ 
+Forms
+Search
+Journals
+Search and Enquiry
+Basic Search | Advanced Search | Patent Abstract Search (Beta) | Trade Mark Similar Mark Search | Trade Mark Goods and Services Search
+General Notes
+
+1. This search only permits entry of a single search criterion. If you intend to use multiple search criteria or cannot find your intended result(s), please use Advanced Search.
+
+2. This search will search within the following areas:
+
+IP number (i.e., application / registration / case numbers)
+IP applicant / proprietor / agent / representative / inventor name
+IP name (i.e. trade mark description, patent title, design article / non-physical product name, GI representation, PVP common / denomination name).
+
+3. Automatic detection of the type of search criterion (e.g. application number or applicant name) is integrated in this search. You may amend the system-suggested category before searching.
+
+4. This search does not use fuzzy search logic, hence only search results containing the search criterion will be displayed (e.g. search for "apple" will display "apple tree" but not "pple").
+
+5. When searching business names, you may wish to remove business suffixes (e.g. Pte Ltd, Corp) to get more results.
+
+6. Wildcard symbols are not supported in this search.
+
+7. For the export of search results, login is required and there is a limit on the number of search results that can be exported.
+
+Basic Search
+Search Criteria
+Please Select
+All IP Numbers
+   Trade Mark Application No.
+   Patent Application No.
+   Design Application No.
+   Geographical Indication No.
+   Plant Variety Protection No.
+   Trade Mark International Application No.
+   Trade Mark International Registration No.
+   Design International Registration No.
+   PCT No.
+   Case No.
+All Entity Names And All IP Names
+All Entity Names
+   Applicant / Proprietor / Registrant Name
+   Agent / Representative Name
+   Patent Inventor Name
+All IP Names
+   Trade Mark Description
+   Patent Title of Invention
+   Design Article / Non-Physical Product Name
+   GI Representation
+   PVP Common Name
+   PVP Denomination Name
+Select the most relevant field for the best results. This search only shows results that start with your search criterion (e.g. searching "apple" will display "apple tree" but not "tree apple"). For a wider range of results that contain your search criterion, please use Advanced Search.
+Reset Search
+Search Results
+    Filter (IP Type) 
+
+
+	S/N	IP Type	Application No	Image	Application Status	Filing Date	Applicant / Proprietor Name	Agent / Representative Name	Case No.
+
+Intellectual Property Office of Singapore
+
+About IPOS
+
+
+Who We Are
+Resources
+News
+Events
+Insights
+Careers
+About IP
+
+
+Trade Marks
+Patents
+Copyright
+Designs
+Plant Variety Rights
+Geographical Indications
+Trade Secrets
+Other IP
+Manage IP
+
+
+Monetise IP
+Resolve IP Disputes
+Singapore IP Strategy 2030
+Unsolicited IP Services
+eServices
+
+Contact Us
+
+FAQs
+
+Connect with Us
+
+Get The App
+
+REACH
+Report Vulnerability 
+Terms of Use
+Data Protection Policy
+
+© 2026, Government of Singapore
+
+PRD-20261119-07

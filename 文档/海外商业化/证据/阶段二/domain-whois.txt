@@ -1,0 +1,38 @@
+# Domain checks — 2026-11-20 (Asia/Shanghai)
+
+===== citywave.com =====
+   Domain Name: CITYWAVE.COM
+   Creation Date: 1996-09-13T04:00:00Z
+   Registry Expiry Date: 2027-09-12T04:00:00Z
+   Registrar: NameCheap, Inc.
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS1.DOMAINEASY.COM
+   Name Server: NS2.DOMAINEASY.COM
+Domain name: citywave.com
+Creation Date: 1996-09-13T04:00:00.00Z
+Registrar: NAMECHEAP INC
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Registrant Organization: Privacy service provided by WITHHELD FOR PRIVACY LLC
+
+===== citywaveradio.com =====
+   Domain Name: CITYWAVERADIO.COM
+   Creation Date: 2026-10-25T10:57:21Z
+   Registry Expiry Date: 2027-10-25T10:57:21Z
+   Registrar: NameCheap, Inc.
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: DINA.NS.CLOUDFLARE.COM
+   Name Server: PHIL.NS.CLOUDFLARE.COM
+Domain name: citywaveradio.com
+Creation Date: 2026-10-25T10:57:21.00Z
+Registrar: NAMECHEAP INC
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Registrant Organization: Privacy service provided by WITHHELD FOR PRIVACY LLC
+
+===== citywave.sg =====
+
+===== citywave.app =====
+
+===== citywave.tv =====
+
+===== citywave.de =====
+

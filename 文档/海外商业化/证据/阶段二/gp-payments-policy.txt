@@ -1,0 +1,115 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+Policy education and app requirementsUnderstanding Google Play’s Payments policy
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Understanding Google Play’s Payments policy
+
+Google Play's billing system is required for developers offering in-app purchases of digital goods and services distributed on Google Play.
+
+It enables you to easily transact with millions of users around the world and gives users safe ways to pay and the ability to manage their payments from a central location.  Play’s billing system plays a critical role in helping us maintain user trust and keep Google Play safe.
+
+About Google Play's billing system
+
+Google Play's billing system is a service that enables you to sell digital products and content in your Android app. You can use Google Play's billing system to sell a one-time product or subscriptions on a recurring basis. Visit the Android Developers site to learn how to integrate Google Play's billing system into your app.
+
+Unless otherwise permitted by the Payments policy, purchases that require use of Google Play's billing system include:
+
+Digital items (such as virtual currencies, extra lives, additional playtime, add-on items, characters, or avatars)
+Subscription services (such as fitness, game, dating, education, music, video, or other content subscription services)
+App functionality or content (such as an ad-free version of an app or new features not available in the free version)
+Cloud software and services (such as data storage services, business productivity software, or financial management software)
+
+Purchases that are not supported by Google Play's billing system include:
+
+Purchases or rentals of physical goods (such as groceries, clothing, home appliances, or electronics)
+Purchases of physical services (such as transportation services, airfare, gym memberships, or food delivery)
+Payment of a credit card or utility bill
+
+Google Play's billing system must not be used for peer-to-peer payments content that facilitates online gambling, or any product category deemed unacceptable under Google’s Payments Center Content Policies.
+
+Frequently asked questions
+
+Collapse All Expand All
+
+Can I distribute my app on other Android app stores or my website?
+Do Google's apps have to follow this policy too?
+Can I communicate with my users about alternative ways to pay?
+Can I communicate with my users about promotions on other platforms?
+Can I have different app features, prices, and experiences depending on the platform?
+Can I offer a consumption-only (reader) app on Google Play?
+Does your billing policy change depending on my app category?
+Can I offer my customers refunds directly?
+Will Google Play allow cloud gaming apps?
+Should apps that provide goods or services like insurance, stock trades, investment consulting, or tax preparation and filing assistance use Google Play's billing system?
+My app provides clinical services. Should I use Google Play's billing system for those transactions?
+Does the requirement to use Google Play's billing system apply to purchases of goods or services that can't be used within the app?
+Do I need to use Google Play's billing system to sell gift cards in my app?
+Can I issue loyalty or reward points in my app without using Google Play's billing system?
+I'm a telecommunication or cable service provider. How does this policy affect my apps?
+What is the impact of regulatory developments in India and South Korean legislation on Google Play's Payments policy? Will I still be charged a fee if I no longer use Google Play’s billing system?
+I am currently offering Google Play’s billing system. Can I offer Google Play’s billing system alongside an alternative billing system?
+How has the Digital Markets Act (DMA) impacted Google Play's Payments policy for users in the European Economic Area (EEA)?
+What is the impact of the U.S. District Court’s recent decision on Play’s Payments Policy?
+Do direct tips or contributions from user to creator require Play’s billing system?
+I'm a developer of an app that offers 1:1 online paid services. Do I have to use Google Play’s billing system?
+My app provides purchases of both digital and physical goods or services. How do I determine if Google Play's billing system is required for my app?
+Does the Payments policy’s requirement to use Google Play’s billing system apply in countries where Google Play’s billing system has not been launched yet?
+I’ve submitted my app update to comply with Play’s Payments Policy; however, my app was rejected due to needing login credentials for app review. Why does Google need login credentials and how can I resubmit my app for review correctly?
+My app offers in-app purchases of tokenized digital assets, like NFTs. How do I determine if Google Play’s billing system is required for such transactions?
+My app offers an AI or agentic experience that can facilitate digital purchases on a user's behalf. Does Google Play’s Payments policy apply?
+Related content
+Read our Payments policy
+Learn how to implement Google Play's billing system
+Read about why we updated our Payments policy
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Policy education and app requirements
+Understanding Google Play’s Payments policy
+Understanding Google Play's Service Fee
+Understanding Google Play's Better Ads Experiences policy
+Understanding Google Play's VpnService policy
+Understanding moderation requirements and incidental sexual content in UGC apps
+Understanding Google Play’s app account deletion requirements
+Understanding foreground service and full-screen intent requirements
+Understanding Google Play’s Spyware policy
+Requirements for news and magazine apps
+Update on COVID-19 guidelines
+Requirements for distributing apps in specific countries/regions
+Requirements for apps that communicate government information
+Android Health Permissions: Guidance and FAQs
+Provide information for the Financial features declaration
+Country/region allowances for gambling apps
+Advertising ID
+System services
+Using SDKs safely and securely
+On-device Android container apps and the REQUIRE_SECURE_ENV manifest flag option
+Health app categories and additional information
+Understanding Google Play's AI-Generated Content policy
+General conditions of access for Google Play in the EEA
+Learning more about our Child Safety Standards policy
+Requirements for providing sign in details for review
+How to declare a news and magazine app
+Understanding Google Play’s Cryptocurrency Exchanges and Software Wallets Policy
+Flexibility for EEA App Distribution
+Best Practices to Safeguard AI-Generated Content
+Changes to the external offers program for users in the EEA
+Changes to Google Play for upcoming app store bills for users in applicable US states
+Requirements for apps with incidental dating or matchmaking features
+Preview: Understanding foreground service and full-screen intent requirements
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

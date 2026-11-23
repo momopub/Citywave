@@ -1,0 +1,60 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+Order & payout managementWire transfer payouts
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Wire transfer payouts
+
+In certain locations, Google Play merchants can receive payouts through a wire transfer from Google. To receive payouts, merchants must add a bank account to Play Console.
+
+List of locations
+
+Developers in the locations listed below can receive payouts through wire transfer:
+
+Albania, Algeria, Argentina, Armenia, Azerbaijan, Bahamas, Bahrain, Bangladesh, Belarus, Belize, Benin, Bhutan, Bolivia, Botswana, Burundi, Cambodia, Central African Republic, Chile, China, Colombia, Congo (DRC), Costa Rica, Dominican Republic, Ecuador, Egypt, Equatorial Guinea, Eritrea, Fiji, French Guiana, Gambia, Ghana, Guadeloupe, Guam, Guatemala, Guinea, Guinea-Bissau, Haiti, Honduras, India, Indonesia, Jamaica, Jordan, Kazakhstan, Kenya, Kuwait, Lebanon, Lesotho, Liberia, Libya, Malaysia, Malawi, Mali, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Mozambique, Myanmar, Nicaragua, Niger, Nigeria, North Macedonia, Oman, Pakistan, Palau, Panama, Paraguay, Philippines, Qatar, Réunion, Russia, Saudi Arabia, Serbia, Sierra Leone, Slovakia, Slovenia, Sri Lanka, Taiwan, Tanzania, Thailand, Togo, Trinidad and Tobago, Tunisia, Turkmenistan, Ukraine, United Arab Emirates, Uruguay, U.S. Virgin Islands, Uzbekistan, Venezuela, Vietnam, Yemen, Zambia, and Zimbabwe
+
+Wire transfer payout details
+Balance requirements
+
+Your earned balance must meet the minimum payout amount of US$100 to be eligible for a payout at the end of your payment cycle. Unless otherwise indicated in your account, there is no maximum payout amount.
+
+Payouts currency
+
+Google issues wire transfer payouts in USD, though your financial institution may exchange these funds to your local currency to deposit the money into your bank account. Contact your financial institution for more information about exchange rates.
+
+If your financial institution offers you the ability to open accounts in USD, this option is preferred.
+
+Payouts for accounts in Russia can only be paid to bank accounts denominated in USD.
+Payouts schedule
+
+Wire transfer payouts follow the same payment schedule as other merchant payouts.
+
+Wire transfer fees
+
+Fees for wire transfers are determined by your financial institution and may range from US$0 to US$50 or more. Contact your financial institution for details on any fees associated with receiving wire payments in USD.
+
+Special considerations for developers in Argentina
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Order & payout management
+Create sales for paid apps
+Manage your app's orders and issue refunds
+Order processing and payouts
+Wire transfer payouts
+Updates to refund protection and chargeback cost responsibility
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

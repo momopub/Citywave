@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101F1D">
+<title>Privacy · RoamDial</title>
+<meta name="description" content="What RoamDial stores, what it sends, and the choices you have.">
+<link rel="canonical" href="https://roamdial.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoamDial">
+<meta property="og:title" content="Privacy · RoamDial">
+<meta property="og:description" content="What RoamDial stores, what it sends, and the choices you have.">
+<meta property="og:url" content="https://roamdial.com/privacy.html">
+<meta property="og:image" content="https://roamdial.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{--bg:#101F1D;--ink:#F5F1E8;--dim:#B3C1B7;--faint:rgba(245,241,232,.16);--signal:#F36B45;--ink-dark:#172D2A;--sans:'Inter',system-ui,-apple-system,'PingFang SC','Hiragino Sans','Microsoft YaHei','Meiryo',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  main{max-width:680px;margin:0 auto;padding:40px 16px 72px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:40px}
+  .logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
+  .lang{display:flex;gap:4px}
+  .lang button{background:none;border:1px solid var(--faint);color:var(--dim);border-radius:999px;padding:4px 12px;font:12px var(--mono);cursor:pointer}
+  .lang button.on{background:var(--ink);color:var(--ink-dark);border-color:var(--ink)}
+  h1{font-size:32px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+  h2{font-size:17px;margin:32px 0 6px}
+  p,li{color:var(--dim)} b{color:var(--ink);font-weight:600}
+  ul{padding-left:20px;margin:6px 0}
+  a{color:var(--ink);text-underline-offset:2px}
+  .meta{font:12px var(--mono);color:var(--dim)}
+  .choice{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .btn{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(245,241,232,.3);background:none;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+  .btn:hover{border-color:var(--ink)}
+  [data-l]{display:none} html[lang=en] [data-l=en], html[lang=zh-CN] [data-l=zh], html[lang=ja] [data-l=ja]{display:block}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M52.28 27.56A21 21 0 1 1 37.44 12.72" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"></path><path d="M25.5 40.5L34.5 31.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"></path><circle cx="47.9" cy="17.1" r="4.8" fill="#F36B45"></circle></svg>RoamDial</a>
+    <div class="lang"><button data-set="en" class="on">EN</button><button data-set="zh">中文</button><button data-set="ja">日本語</button></div>
+  </div>
+
+  <section data-l="en">
+    <h1>Privacy</h1><p><a href="#ios-en">iPhone app privacy</a> · <a href="#android-en">Android app privacy</a> · Website policy below</p>
+    <p class="meta">Last updated 8 November 2026</p>
+    <p>RoamDial (roamdial.com) plays live radio from around the world. Listening does not require an account. We do not insert ads or sell data.</p>
+
+    <h2>Data in your browser</h2>
+    <p>Saved stations and songs, language, volume, the last station you heard and your analytics choice are kept in your browser's local storage. Clearing site data removes them. Stations you add by URL are kept with your saved stations. When you play one, your device connects directly to that address; without account cloud sync, RoamDial's servers don't receive the addresses you add. When cloud sync is enabled, those addresses are included in your saved library. Usage logs use a derived station code for them.</p>
+
+    <h2>Streams and other services</h2>
+    <p>RoamDial is solely a client-side playback and directory indexing tool for publicly available online audio streams; it does not store, produce, or rebroadcast any audio content, and all broadcast content is independently provided by and the sole responsibility of each respective radio station. Audio comes <b>directly from each station's own server</b>, not through ours. Lyrics and similar features are looked up by your browser from third-party services. These servers see your IP address, and their own policies apply.</p>
+
+    <h2>Anonymous usage and error reports</h2>
+    <p>To improve RoamDial and fix playback problems, we collect anonymous usage and error information: which features are used, which stations fail to play, browser type and approximate country. <b>We don't store your IP address</b> — only a code derived from it with a secret key, so we can tell visitors apart and stop abuse. Usage records are kept for 90 days. None of this is used for advertising or sold.</p>
+    <p>The RoamDial iPhone and Android apps send the same anonymous reports, plus how the app itself is running: app version, system version and device model, startup time, playback failures and network waits in the background, interruptions such as calls, lock-screen, headphone and widget controls, and purchase results. Reports use a random session ID for each app process. The apps additionally use a random installation ID, first-start time and native listening duration (including background playback) to measure installations and listening by app version. The installation ID survives updates, is marked for exclusion from backup, and changes when you clear app data or reinstall. It is not an advertising ID, device hardware ID or account ID. The apps do not use Google Analytics.</p>
+    <p><b>Station feedback.</b> When you send "Report a problem" for a station, we store the type you picked and anything you wrote, plus the station, stream address, playback status, the diagnostic ID shown in Settings, platform, browser or app information, approximate country and the IP-derived code. We don't ask for contact details. Like playback failure reports, feedback isn't deleted automatically yet — contact us if you want yours removed.</p>
+
+    <h2>Google Analytics</h2>
+    <p>We use Google Analytics 4 to understand how RoamDial is used: pages viewed, a few actions (start listening, next station, playback failed, save, share), approximate location and device/browser type. Google Analytics 4 does not store full IP addresses. Event data is kept for 2 months. Advertising features are off.</p>
+    <p>In the EU/EEA, the UK and Switzerland, Google Analytics loads <b>only after you allow it</b>.</p>
+    <div class="choice"><span class="meta" id="state-en">No choice saved on this browser</span><button class="btn" data-reset="">Change my choice</button></div>
+
+    <h2>Complaints &amp; contact</h2>
+    <p>If you run a station or hold rights and want something removed, or have any other complaint, email <a href="mailto:hello@roamdial.com">hello@roamdial.com</a> and we'll deal with it promptly.</p>
+    <p>For privacy questions, email <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>.</p>
+  <h2>Optional account and cloud sync</h2><p>You can sign in with Apple, Google or an email verification code to sync saved stations and songs and use account Pro access across devices. RoamDial stores your account ID, provider ID, email (including an Apple relay address), name and profile-image URL when provided, login/session information, encrypted Apple refresh tokens used to revoke authorization when deleting an account, and your saved library, including custom station names and URLs and song information. Email delivery is handled by Resend; Apple and Google process their sign-in flows under their own policies. We do not receive your Apple or Google password.</p><p>If you link a purchase to an account, our server verifies and stores transaction identifiers, source, entitlement status and available purchase metadata to provide cross-platform Pro access. We do not receive payment-card details. Account profiles and cloud libraries remain until you delete the account in Settings → Account &amp; cloud sync → Delete account. For linked Apple identities, Apple authorization must be revoked before account deletion completes; a failure keeps the account and lets you retry. Deletion removes the account, linked sign-in identities, sessions, encrypted Apple refresh tokens, cloud library and linked Pro entitlement records; local and iCloud copies remain. Deleting the app or signing out does not delete the account or refund purchases. Separate email abuse-prevention records, payment orders and diagnostics may remain; contact privacy@roamdial.com about them. Account data is used for app functionality, not advertising tracking.</p></section>
+
+  <section data-l="zh">
+    <h1>隐私说明</h1><p><a href="#ios-zh">iPhone 应用隐私说明</a> · <a href="#android-zh">安卓应用隐私说明</a> · 下方为网站政策</p>
+    <p class="meta">更新于 2026-11-08</p>
+    <p>RoamDial（roamdial.com）播放世界各地的电台直播。收听无需账号，我们不插入广告，不出售数据。</p>
+
+    <h2>浏览器中的本地数据</h2>
+    <p>收藏的台和歌、语言、音量、上次听的台，以及你对统计的选择，都存在浏览器本地。清除本站数据即可删除。你用地址添加的电台和收藏的台存在一起；播放时由你的设备直接连接这个地址，未开启账号云同步时，RoamDial 服务器收不到你添加的地址；开启后，地址会随收藏上传至账号资料库。使用日志里仅记派生的电台编号。</p>
+
+    <h2>电台音频与其他服务</h2>
+    <p>本产品仅为公开网络音频流的客户端播放与目录索引工具，不存储、不制作、不转播任何音频内容，所有广播内容均由各电台独立提供并承担责任。声音<b>直接来自各电台自己的服务器</b>，不经过我们；歌词等功能由你的浏览器直接向第三方服务查询。这些服务器能看到你的 IP 地址，适用对方自己的政策。</p>
+
+    <h2>匿名使用与错误统计</h2>
+    <p>为了改进产品、排查播放问题，我们会匿名收集使用情况和错误信息：用了哪些功能、哪些台播放失败、浏览器类型和大致国家。<b>我们不保存你的 IP 地址</b>，只保存用密钥由它算出的代号，用来区分不同访客、防止刷量。使用记录保留 90 天。这些信息不用于广告，也不出售。</p>
+    <p>RoamDial 的 iPhone 和安卓 App 也会发送同样的匿名信息，另外包括 App 自己的运行情况：App 版本、系统版本和机型、启动耗时、后台时的播放失败和断网等待、来电等打断、锁屏 / 耳机 / 小组件按键、购买结果。记录使用每个 App 进程随机生成的会话编号；App 另使用随机安装编号、首次启动时间和原生收听时长（含后台播放），按 App 版本统计安装与收听情况。安装编号升级保留、标记排除备份，清除应用数据或重装后更换，不使用广告标识、设备硬件编号或账号编号。App 不使用 Google Analytics。</p>
+    <p><b>电台反馈。</b>你用「反馈这个台」发送时，我们保存你选的类型和写的话，以及电台、线路地址、播放状态、设置里显示的诊断编号、使用的端、浏览器或 App 信息、大致国家和由 IP 算出的代号。不收联系方式。反馈和播放失败回报一样，目前不会自动删除；想删除请联系我们。</p>
+
+    <h2>Google Analytics</h2>
+    <p>我们用 Google Analytics 4 了解大家怎么使用 RoamDial：看了哪些页面、几个操作（开始收听、下一站、播放失败、收藏、分享）、大致位置、设备和浏览器类型。Google Analytics 4 不保存完整 IP 地址。事件数据保留 2 个月。广告功能关闭。</p>
+    <p>在欧盟 / 欧洲经济区、英国和瑞士，<b>你同意之后</b>才会加载 Google Analytics。</p>
+    <div class="choice"><span class="meta" id="state-zh">这个浏览器还没有保存选择</span><button class="btn" data-reset="">重新选择</button></div>
+
+    <h2>投诉与联系</h2>
+    <p>如果你是电台或版权方、希望下架内容，或有其他投诉，请发邮件到 <a href="mailto:hello@roamdial.com">hello@roamdial.com</a>，我们会尽快处理。</p>
+    <p>隐私相关问题请发到 <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>。</p>
+  <h2>可选账号与云同步</h2><p>你可以通过 Apple、Google 或邮箱验证码登录，同步收藏的电台和歌曲，并在多设备使用账号 Pro 权益。RoamDial 会保存账号编号、登录提供方编号、邮箱（含 Apple 隐藏邮箱）、提供的姓名及头像网址、登录与会话信息、用于删除账号时撤销授权的加密 Apple refresh token，以及收藏资料库（包括自定义电台名称、地址和歌曲资料）。验证码由 Resend 发信；Apple、Google 按各自政策处理登录流程。我们不会收到你的 Apple 或 Google 密码。</p><p>将购买关联到账号时，服务器会核验并保存交易标识、购买来源、权益状态及可获得的购买元数据，以提供跨端 Pro；我们不接收银行卡信息。账号资料与云端收藏保存至你在「设置 → 账号与云同步 → 删除账号」删除账号。绑定 Apple 的账号会先撤销 Apple 授权，失败时保留账号并提示重试。删除会移除账号、登录身份、会话、加密 Apple refresh token、云端收藏和关联 Pro 权益记录，本机及 iCloud 副本保留。卸载或退出登录不会删除账号，也不会退款。独立的发码防滥用记录、支付订单与诊断记录可能保留，可联系 privacy@roamdial.com 处理。账号数据用于应用功能，不用于广告跟踪。</p></section>
+
+  <section data-l="ja">
+    <h1>プライバシーについて</h1><p>iPhone / Android アプリのプライバシーポリシーは<a href="?lang=en#ios-en">英語版</a>をご覧ください · 以下はウェブサイトのポリシーです</p>
+    <p class="meta">2026 年 11 月 8 日更新</p>
+    <p>RoamDial（roamdial.com）は、世界中のラジオ生放送を再生するサイトです。アカウントなしで聴けます。広告を追加せず、データを販売しません。</p>
+
+    <h2>ブラウザに保存されるもの</h2>
+    <p>お気に入りの局と曲、言語、音量、前回聴いた局、アクセス解析への同意の選択は、ブラウザのローカルストレージに保存されます。サイトデータを消去すると削除されます。</p>
+
+    <h2>音声とそのほかのサービス</h2>
+    <p>本製品は公開されているインターネット音声ストリームのクライアント再生およびディレクトリ索引ツールにすぎず、いかなる音声コンテンツも保存・制作・再送信しません。すべての放送内容は各ラジオ局が独自に提供し、その責任を負います。音声は当サイトを経由せず、<b>各局のサーバーから直接</b>届きます。歌詞などの機能は、お使いのブラウザが外部サービスに直接問い合わせます。これらのサーバーにはお使いの IP アドレスが伝わり、各サービスのポリシーが適用されます。</p>
+
+    <h2>匿名の利用状況とエラーの記録</h2>
+    <p>RoamDial の改善や再生トラブルの調査のため、匿名の利用状況とエラー情報を集めています：使われた機能、再生に失敗した局、ブラウザの種類、おおよその国。<b>IP アドレスそのものは保存しません</b>。訪問者の区別と不正利用の防止のため、秘密鍵を使って IP アドレスから算出したコードだけを保存します。利用記録の保存期間は 90 日です。広告には使わず、販売もしません。</p>
+    <p>RoamDial の iPhone / Android アプリも同じ匿名情報を送信し、さらにアプリ自体の動作状況（アプリと OS のバージョン、機種、起動時間、バックグラウンドでの再生失敗や通信待ち、着信などによる中断、ロック画面・イヤホン・ウィジェットの操作、購入結果）を送ります。記録にはアプリのプロセスごとにランダムなセッション ID を使います。アプリでは、ランダムなインストール ID、初回起動時刻とネイティブの視聴時間（バックグラウンド再生を含む）も使い、バージョン別の利用状況を集計します。インストール ID は更新後も保持されますがバックアップ対象外として設定され、アプリのデータ消去や再インストールで変わります。広告 ID、端末のハードウェア ID、アカウント ID は使いません。アプリでは Google Analytics を使っていません。</p>
+    <p><b>局についての報告。</b>「この局について報告」から送信すると、選んだ項目と入力した内容に加えて、局、配信アドレス、再生状態、設定に表示される診断番号、利用環境（ブラウザやアプリの情報）、おおよその国、IP アドレスから算出したコードを保存します。連絡先はお聞きしません。再生失敗の報告と同じく、現時点では自動では削除されません。削除をご希望の場合はお問い合わせください。</p>
+
+    <h2>Google Analytics</h2>
+    <p>RoamDial がどのように使われているかを知るため、Google Analytics 4 を使っています：閲覧したページ、いくつかの操作（再生開始、次の局、再生失敗、お気に入り、シェア）、おおよその位置、端末とブラウザの種類。Google Analytics 4 は完全な IP アドレスを保存しません。イベントデータの保存期間は 2 か月です。広告機能はオフにしています。</p>
+    <p>EU / EEA、英国、スイスでは、<b>同意していただいた場合のみ</b> Google Analytics を読み込みます。</p>
+    <div class="choice"><span class="meta" id="state-ja">このブラウザにはまだ選択が保存されていません</span><button class="btn" data-reset="">選び直す</button></div>
+
+    <h2>苦情・お問い合わせ</h2>
+    <p>放送局や権利者の方で掲載の取り下げを希望される場合、またはそのほかの苦情は <a href="mailto:hello@roamdial.com">hello@roamdial.com</a> までご連絡ください。速やかに対応します。</p>
+    <p>プライバシーに関するご質問は <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a> までお送りください。</p>
+  <h2>任意のアカウントとクラウド同期</h2><p>Apple、Google、メール認証コードでログインすると、お気に入りの局と曲を同期し、アカウントの Pro を複数端末で使えます。RoamDial はアカウントと認証元の ID、メールアドレス、提供された名前とプロフィール画像 URL、ログイン・セッション情報、アカウント削除時に認証を取り消すための暗号化された Apple refresh token、お気に入り（カスタム局の名前と URL、曲情報を含む）を保存します。認証メールは Resend が配信し、Apple と Google のログインには各社のポリシーが適用されます。パスワードやカード番号は取得しません。購入を連携すると、取引 ID、購入元、権利状態と取得可能な購入情報を保存・検証します。Apple 連携がある場合、認証の取り消しに成功してから削除します。失敗時はアカウントを残し、再試行できます。設定のアカウント画面から削除すると、アカウント、認証情報、セッション、暗号化された Apple refresh token、クラウドのお気に入りと連携した Pro 記録を削除します。端末と iCloud のコピーは残り、アンインストールやログアウトだけではアカウントは削除されず、返金もされません。不正利用対策用のメール記録、決済注文と診断記録は別途残る場合があります。お問い合わせは privacy@roamdial.com へ。広告トラッキングには使いません。</p></section>
+<hr><section data-l="en" id="ios-en"><h1>RoamDial iPhone privacy</h1><p class="meta">Updated 8 November 2026 · iPhone app com.roamdial.ios</p>
+<p>RoamDial lets you listen to live radio without a RoamDial account. We do not insert ads in the app or sell personal data. Stations may broadcast their own advertisements.</p>
+<h2>Data on your iPhone and iCloud</h2><p>Saved stations, song information and recent stations are stored in the app's native storage on your iPhone, with a local web copy used to display them. Language and listening preferences are also stored on the device. Radio alarms, widget information and a cached Pro status are also stored on the device; widgets read them from storage shared only with the RoamDial app.</p>
+<p>If you are signed in to iCloud, your saved stations and songs are also kept in RoamDial's iCloud key-value storage so your other devices on the same Apple Account get the same list; the iCloud copy is updated when you change your saved items. It is stored in your iCloud under Apple's policies. Separate optional account sync sends your library to RoamDial as described below. iPhone and iCloud backups may also include the app's local data, depending on your settings. Restoring data does not grant a Pro purchase: Pro is checked with the App Store.</p>
+<p>Exports are written to a file you choose to save or share through the iOS share sheet. Imported files are read on the iPhone to merge saved stations and songs; they are not uploaded for import. Stations you add by URL are kept with your saved stations. When you play one, your device connects directly to that address; without account cloud sync, RoamDial's servers don't receive the addresses you add. When cloud sync is enabled, those addresses are included in your saved library. Usage logs use a derived station code for them.</p>
+<h2>Radio, artwork, lyrics and song identification</h2><p>The app requests station information and lyrics from roamdial.com. Audio streams connect directly to the selected station's servers. Artwork requests may send the station's available artist and song title to Apple's iTunes Search service and fetch an image from its artwork host. Music links open the music app or website you select.</p>
+<p>When you ask to identify a song, the app first uses Apple's ShazamKit on the iPhone: it makes an audio signature from the radio audio being played (not from your microphone) and sends it to Apple's Shazam service for matching. If that finds nothing, our service samples the station's broadcast and sends an audio fingerprint to a recognition service based on Shazam. Recognition is subject to network availability, supported streams and abuse limits.</p>
+<p>Each contacted server receives connection information such as your IP address, request time and user agent. Those third parties apply their own policies. Some radio endpoints may use unencrypted HTTP, so we cannot promise that every connection is encrypted. The app does not request location, contacts, microphone or advertising-tracking access; it asks for alarm permission only when you set a radio alarm.</p>
+<h2>Playback diagnostics and analytics</h2><p>Playback failure reports may include a station identifier, stream address, failure stage and reason, time, and a code derived from your IP address. Our application report table stores the derived code rather than the raw IP address. These reports help diagnose playback and prevent abusive or duplicate reports. They are not advertising profiles.</p>
+<p>The iPhone app sends the usage and error reports described in the website policy above (including search terms when you select a library search result or a search has no results, app version, iOS version, device model, startup time, background playback failures, network waits, audio interruptions, lock-screen, headphone and widget controls, and purchase results), linked by an IP-derived code, a random per-process session ID and a random installation ID, and kept for 90 days. Reports also include first-observed time, app version/build, page categories, foreground page duration, selected settings, operation outcomes and native listening duration including background playback; paused, buffering and preloaded audio are not counted. The installation ID is kept across updates in private app storage marked for exclusion from backup. Fully deleting the app and its data and reinstalling changes it; offloading while retaining data does not. It is not an advertising, hardware or account identifier, is not stored in Keychain and is not used to link devices or other apps. The IP-derived code can link reports from different sessions sharing the same IP address, so these reports are not treated as fully anonymous. They are not used for advertising tracking. The app does not use Google Analytics. Apple and third-party services may process their own diagnostic information under their respective policies.</p>
+<p>If you send "Report a problem" for a station, we store the type you picked, anything you wrote, the station, stream address, playback status, session ID, platform and app information, approximate country and the IP-derived code. This information is used to handle support requests and understand station problems. No contact details are requested. Feedback and playback failure reports currently have no automatic expiry; contact us to request removal.</p>
+<h2>Pro purchases</h2><p>The App Store processes the optional Pro one-time purchase. The app reads the product price and your purchase status from the App Store and keeps a cached status on the device; after a refund, paid features lock again once the App Store reports it. We do not receive your payment details. Purchase history, refunds and payment administration remain subject to Apple's policies.</p>
+<h2>Your choices and contact</h2><p>You can remove saved items in the app (the iCloud copy follows), and deleting the app removes its local data. Deleting the app does not cancel or refund a purchase; manage purchases through Apple. An exported file remains where you saved it until you delete it.</p>
+<p>For privacy questions or a request concerning server-side playback reports, contact <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>. Include the approximate time, station and relevant error details so we can locate the report; you do not need to send a payment password or card details. Station and rights requests: <a href="mailto:hello@roamdial.com">hello@roamdial.com</a>.</p><h2>Optional account and cloud sync</h2><p>You can sign in with Apple, Google or an email verification code to sync saved stations and songs and use account Pro access across devices. RoamDial stores your account ID, provider ID, email (including an Apple relay address), name and profile-image URL when provided, login/session information, encrypted Apple refresh tokens used to revoke authorization when deleting an account, and your saved library, including custom station names and URLs and song information. Email delivery is handled by Resend; Apple and Google process their sign-in flows under their own policies. We do not receive your Apple or Google password.</p><p>If you link a purchase to an account, our server verifies and stores transaction identifiers, source, entitlement status and available purchase metadata to provide cross-platform Pro access. We do not receive payment-card details. Account profiles and cloud libraries remain until you delete the account in Settings → Account &amp; cloud sync → Delete account. For linked Apple identities, Apple authorization must be revoked before account deletion completes; a failure keeps the account and lets you retry. Deletion removes the account, linked sign-in identities, sessions, encrypted Apple refresh tokens, cloud library and linked Pro entitlement records; local and iCloud copies remain. Deleting the app or signing out does not delete the account or refund purchases. Separate email abuse-prevention records, payment orders and diagnostics may remain; contact privacy@roamdial.com about them. Account data is used for app functionality, not advertising tracking.</p></section>
+<section data-l="zh" id="ios-zh"><h1>RoamDial iPhone 隐私说明</h1><p class="meta">更新于 2026-11-08 · iPhone 应用 com.roamdial.ios</p>
+<p>RoamDial 不需要注册账号就能收听电台。我们不在应用里插入广告，也不出售个人数据；电台自己的节目里可能有广告。</p>
+<h2>本机数据与 iCloud</h2><p>收藏的电台和歌曲资料、最近收听保存在 iPhone 上的应用原生存储中，网页保留一份供界面显示的本地副本；语言和收听偏好也保存在本机；电台闹钟、小组件信息和 Pro 状态缓存也保存在本机，小组件从只与 RoamDial 共用的存储里读取。</p><p>如果登录了 iCloud，收藏的电台和歌曲还会存一份在 RoamDial 的 iCloud 键值存储里，同一 Apple 账户的其他设备会得到同一份收藏；你改动收藏时这份也会更新。它保存在你的 iCloud 中，适用 Apple 的政策，这份 iCloud 副本由 Apple 管理；下方可选的账号云同步会另向 RoamDial 服务器发送收藏。按你的设置，iPhone 和 iCloud 备份也可能包含应用的本地数据。恢复数据不会授予 Pro 权益，购买状态以 App Store 为准。</p><p>导出会生成一个文件，由你通过系统分享面板保存或发送；导入在 iPhone 上读取文件并合并收藏，不会为了导入而上传文件。你用地址添加的电台和收藏的台存在一起；播放时由你的设备直接连接这个地址，未开启账号云同步时，RoamDial 服务器收不到你添加的地址；开启后，地址会随收藏上传至账号资料库。使用日志里仅记派生的电台编号。</p>
+<h2>音频、封面、歌词与识别</h2><p>应用从 roamdial.com 查询电台信息和歌词；声音直接连接所选电台服务器。封面查询可能把电台提供的歌手和歌名发送至 Apple iTunes Search，并从封面服务地址下载图片。音乐外链会打开你选择的平台应用或网站。</p><p>当你主动识别歌曲时，应用先在 iPhone 上用 Apple 的 ShazamKit：从正在播放的电台声音（不是麦克风）生成音频特征，发给 Apple 的 Shazam 服务匹配；没认出来时，再由我们的服务端截取电台广播的一小段，向基于 Shazam 的识别服务发送音频指纹。识别受网络、线路支持和防滥用限制影响。</p><p>被访问的服务器能接收 IP 地址、请求时间、用户代理等连接信息，适用各服务自己的政策。部分电台地址可能使用未加密 HTTP，不能保证所有连接都加密。应用不申请定位、通讯录、麦克风或广告跟踪权限；只有在你设置电台闹钟时才请求闹钟权限。</p>
+<h2>故障回报与统计</h2><p>播放失败回报可能包含电台标识、线路地址、错误阶段与原因、时间，以及从 IP 地址计算的代号。应用服务的回报表保存代号而非原始 IP，用于排查播放故障、防滥用和去重，不用于建立广告画像。</p><p>iPhone App 会发送上方网站政策中所说的使用与错误信息（包括从资料库搜索中选择结果或搜索无结果时的搜索关键词，以及 App 版本、iOS 版本、机型、启动耗时、后台播放失败、断网等待、音频打断、锁屏 / 耳机 / 小组件按键、购买结果），通过 IP 派生代号、每个进程的随机会话编号和随机安装编号关联，保留 90 天。记录还包括首次接入时间、App 版本与构建号、页面类别、页面前台停留、设置选项、操作结果，以及含后台播放的原生收听时长（暂停、缓冲和预加载不计）。安装编号升级保留，存在 App 私有目录并标记排除备份；彻底删除 App 及其数据后重装更换，保留数据的系统卸载不更换。它不是广告、硬件或账号标识，不存入 Keychain，也不用来关联其他设备或 App。IP 派生代号能把使用同一 IP 地址的不同会话记录联系起来，因此这些记录不视为完全匿名，也不用于广告跟踪。App 不使用 Google Analytics。Apple 与第三方服务可能根据各自政策处理诊断信息。</p>
+<p>你使用「反馈这个台」时，我们保存所选类型、填写的文字、电台、线路地址、播放状态、会话编号、使用的端与 App 信息、大致国家和 IP 派生代号，用于处理支持请求和了解电台问题。不要求提供联系方式。反馈与播放失败回报目前不会自动删除；需要删除可联系我们。</p>
+<h2>Pro 购买</h2><p>可选的 Pro 一次买断由 App Store 处理。应用向 App Store 查询价格和购买状态，并在本机缓存状态；退款后，App Store 告知时付费功能会重新锁定。我们不接收你的支付信息，订单、退款和支付管理适用 Apple 的政策。</p>
+<h2>管理数据与联系</h2><p>你可以在应用里删除收藏（iCloud 里的那份会跟着更新），删除应用会清除它的本地数据。删除应用不会取消或退款已购项目，请通过 Apple 管理购买。导出文件会保留在你选择的位置，直到你自行删除。</p><p>隐私问题或服务端故障回报相关请求可联系 <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>；请提供大致时间、电台与错误信息以协助定位，不需要提供支付密码或银行卡资料。电台和版权请求请联系 <a href="mailto:hello@roamdial.com">hello@roamdial.com</a>。</p><h2>可选账号与云同步</h2><p>你可以通过 Apple、Google 或邮箱验证码登录，同步收藏的电台和歌曲，并在多设备使用账号 Pro 权益。RoamDial 会保存账号编号、登录提供方编号、邮箱（含 Apple 隐藏邮箱）、提供的姓名及头像网址、登录与会话信息、用于删除账号时撤销授权的加密 Apple refresh token，以及收藏资料库（包括自定义电台名称、地址和歌曲资料）。验证码由 Resend 发信；Apple、Google 按各自政策处理登录流程。我们不会收到你的 Apple 或 Google 密码。</p><p>将购买关联到账号时，服务器会核验并保存交易标识、购买来源、权益状态及可获得的购买元数据，以提供跨端 Pro；我们不接收银行卡信息。账号资料与云端收藏保存至你在「设置 → 账号与云同步 → 删除账号」删除账号。绑定 Apple 的账号会先撤销 Apple 授权，失败时保留账号并提示重试。删除会移除账号、登录身份、会话、加密 Apple refresh token、云端收藏和关联 Pro 权益记录，本机及 iCloud 副本保留。卸载或退出登录不会删除账号，也不会退款。独立的发码防滥用记录、支付订单与诊断记录可能保留，可联系 privacy@roamdial.com 处理。账号数据用于应用功能，不用于广告跟踪。</p></section>
+<hr><section data-l="en" id="android-en"><h1>RoamDial Android privacy</h1><p class="meta">Updated 8 November 2026 · Android app com.roamdial.app</p>
+<p>RoamDial lets you listen to live radio without a RoamDial account. We do not insert ads in the app or sell personal data. Stations may broadcast their own advertisements.</p>
+<h2>Data on your device and Android backup</h2><p>Saved stations and song information, recent stations, language and listening preferences are stored on your device in the app's WebView local storage. Radio alarm definitions and widget information are also stored locally. Saved data exports are written only to a location you choose through the Android document picker. Imported files are read to merge saved stations and songs; they are not uploaded for import. Stations you add by URL are kept with your saved stations. When you play one, your device connects directly to that address; without account cloud sync, RoamDial's servers don't receive the addresses you add. When cloud sync is enabled, those addresses are included in your saved library. Usage logs use a derived station code for them.</p>
+<p>If you enable Android backup or transfer data to another device, Android may copy eligible local data under your system and Google account settings. Optional RoamDial account cloud sync is separate from Android backup and is described below. Restoring saved data does not grant a Pro purchase: purchase access is checked with Google Play. Temporary ringing and playback sessions are not resumed from backup.</p>
+<h2>Radio, artwork, lyrics and song identification</h2><p>The app requests station information and lyrics from roamdial.com. Audio streams connect directly to the selected station's servers. Artwork requests may send the station's available artist and song title to Apple's iTunes Search service and fetch an image from its artwork host. Music links open the music app or website you select.</p>
+<p>When you ask to identify a song, ShazamKit first creates an audio signature from the station audio playing in the app and sends the signature to Apple for matching. If local recognition is unavailable or does not find a match, our server samples a short part of the public station broadcast and sends an audio fingerprint to a recognition service based on Shazam. The app does not record your microphone. Recognition is subject to network availability, supported streams and abuse limits.</p>
+<p>Each contacted server receives connection information such as your IP address, request time and user agent. Those third parties apply their own policies. Some radio endpoints may use unencrypted HTTP, so we cannot promise that every connection is encrypted. The app does not request GPS, contacts, microphone or advertising-ID access.</p>
+<h2>Playback diagnostics and analytics</h2><p>Playback failure reports may include a station identifier, stream address, failure stage and reason, time, and a code derived from your IP address. Our application report table stores the derived code rather than the raw IP address. These reports help diagnose playback and prevent abusive or duplicate reports. They are not advertising profiles.</p><p>If you send "Report a problem" for a station, we also store the type you picked, anything you wrote, the station, stream address, playback status, session ID, platform and app information, approximate country and the IP-derived code. No contact details are requested.</p>
+<p>Playback report records currently have no automatic expiry. Our recognition rate-limit counters are held in memory and reset daily; transient station-recognition results are cached to avoid duplicate work. Temporary audio samples used for recognition are removed after processing. Network and infrastructure providers may keep separate operational records under their own policies.</p>
+<p>The Android app sends the anonymous usage and error reports described in the website policy above (including app version, Android version, device model, startup time, background playback failures, network waits, audio interruptions, media-button and widget use, and purchase results), linked by a random per-process session ID and a random installation ID and kept for 90 days. Installation metrics also include page categories, foreground page duration, selected settings, operation outcomes, first-start time, app version/build and native listening duration, including background playback; paused or buffering time is not counted. The installation ID survives updates, is excluded from Android backup and changes after clearing app data or reinstalling. It is not an advertising, hardware or account identifier. These records and the server’s IP-derived code are pseudonymous rather than fully anonymous. The app does not use Google Analytics. Android, Google Play and third-party services may process their own diagnostic information under their respective policies.</p>
+<h2>Pro purchases</h2><p>Google Play processes the optional Pro one-time purchase. The app queries the product price and purchase status, verifies the signed purchase information and acknowledges completed purchases with Google Play. The app uses a local access cache to keep existing access while temporarily offline. A successful Play query refreshes the status; a refund or loss of entitlement relocks paid features. We do not receive your payment-card number. Purchase history and payment administration remain subject to Google's policies.</p>
+<h2>Your choices and contact</h2><p>You can remove saved items in the app, clear all local app data in Android settings, and manage Android backups in system settings. Clearing app data does not cancel or refund a Play purchase. Manage purchases through Google Play. An exported file remains where you saved it until you delete it.</p>
+<p>For privacy questions or a request concerning server-side playback reports, contact <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>. Include the approximate time, station and relevant error details so we can locate the report; you do not need to send a payment password or card details. Station and rights requests: <a href="mailto:hello@roamdial.com">hello@roamdial.com</a>.</p><h2>Optional account and cloud sync</h2><p>You can sign in with Apple, Google or an email verification code to sync saved stations and songs and use account Pro access across devices. RoamDial stores your account ID, provider ID, email (including an Apple relay address), name and profile-image URL when provided, login/session information, encrypted Apple refresh tokens used to revoke authorization when deleting an account, and your saved library, including custom station names and URLs and song information. Email delivery is handled by Resend; Apple and Google process their sign-in flows under their own policies. We do not receive your Apple or Google password.</p><p>If you link a purchase to an account, our server verifies and stores transaction identifiers, source, entitlement status and available purchase metadata to provide cross-platform Pro access. We do not receive payment-card details. Account profiles and cloud libraries remain until you delete the account in Settings → Account &amp; cloud sync → Delete account. For linked Apple identities, Apple authorization must be revoked before account deletion completes; a failure keeps the account and lets you retry. Deletion removes the account, linked sign-in identities, sessions, encrypted Apple refresh tokens, cloud library and linked Pro entitlement records; local and iCloud copies remain. Deleting the app or signing out does not delete the account or refund purchases. Separate email abuse-prevention records, payment orders and diagnostics may remain; contact privacy@roamdial.com about them. Account data is used for app functionality, not advertising tracking.</p></section>
+<section data-l="zh" id="android-zh"><h1>RoamDial 安卓隐私说明</h1><p class="meta">更新于 2026-11-10 · 安卓应用 com.roamdial.app</p>
+<p>RoamDial 无需注册本应用账号即可收听电台。应用不插入广告，不出售个人数据；电台直播中可能包含电台自身的广告。</p>
+<h2>本地数据与安卓备份</h2><p>收藏的电台和歌曲资料、最近收听、语言和收听偏好保存在设备上的 WebView 本地存储；电台闹钟定义与组件信息也保存在本机。导出只会写入你通过系统文件选择器指定的位置；导入在本机合并收藏，不会为了导入而上传文件。你用地址添加的电台和收藏的台存在一起；播放时由你的设备直接连接这个地址，未开启账号云同步时，RoamDial 服务器收不到你添加的地址；开启后，地址会随收藏上传至账号资料库。使用日志里仅记派生的电台编号。</p><p>如果开启系统备份或设备迁移，安卓可能依据系统与 Google 账号设置复制允许备份的本地数据。可选的 RoamDial 账号云同步独立于系统备份，详见下方说明。恢复收藏不会授予 Pro 权益，购买状态需要向 Google Play 核验；备份不会恢复正在响铃或播放的临时会话。</p>
+<h2>音频、封面、歌词与识别</h2><p>应用从 roamdial.com 查询电台信息和歌词；声音直接连接所选电台服务器。封面查询可能把电台提供的歌手和歌名发送至 Apple iTunes Search，并从封面服务地址下载图片。音乐外链会打开你选择的平台应用或网站。</p><p>当你主动识别歌曲时，应用优先通过 ShazamKit 从正在播放的电台声音生成音频指纹，发送给 Apple 匹配；本机识别不可用或未匹配时，服务端截取公开电台广播的一小段，向基于 Shazam 的识别服务发送音频指纹。应用不录制你的麦克风。识别受网络、线路支持和防滥用限制影响。</p><p>被访问的服务器能接收 IP 地址、请求时间、用户代理等连接信息，适用各服务自己的政策。部分电台地址可能使用未加密 HTTP，不能保证所有连接都加密。应用不申请 GPS、通讯录、麦克风或广告标识符权限。</p>
+<h2>故障回报与统计</h2><p>播放失败回报可能包含电台标识、线路地址、错误阶段与原因、时间，以及从 IP 地址计算的代号。应用服务的回报表保存代号而非原始 IP，用于排查播放故障、防滥用和去重，不用于建立广告画像。</p><p>当前播放故障回报没有自动到期清理机制。识别限流计数保存在内存并按日重置，短时缓存识别结果以避免重复处理，识别使用的临时音频在处理后删除。网络和基础设施提供方可能依据其政策保存自己的运行记录。</p><p>安卓 App 会发送上方网站政策中所说的匿名使用与错误信息（包括 App 版本、安卓版本、机型、启动耗时、后台播放失败、断网等待、音频打断、媒体按键与小组件使用、购买结果），使用每个进程的随机会话编号和随机安装编号关联，保留 90 天。安装统计还包括页面类别、页面前台停留、设置选项、操作结果、首次启动时间、App 版本与构建号，以及原生收听时长（含后台播放，暂停或缓冲时不计）。安装编号升级保留、不参与安卓备份，清除应用数据或重装后更换，不使用广告、硬件或账号标识。这些记录及服务端的 IP 派生代号属于假名化数据，不视为完全匿名。App 不使用 Google Analytics。安卓系统、Google Play 与第三方服务可能根据各自政策处理诊断信息。</p><p>你用「反馈这个台」发送时，我们还会保存你选的类型和写的话、电台、线路地址、播放状态、会话编号、平台和 App 信息、大致国家和由 IP 算出的代号，不收联系方式。</p>
+<h2>Pro 购买</h2><p>可选的 Pro 一次买断由 Google Play 处理。应用查询价格与购买状态、验证签名购买信息，并向 Play 确认完成的购买。本机保留权益缓存，以便临时离线时继续使用已有权益；成功查询 Play 后刷新状态，退款或失去权益后重新锁定付费功能。我们不接收银行卡号，订单和支付管理适用 Google 政策。</p>
+<h2>管理数据与联系</h2><p>你可以在应用里删除收藏，在安卓设置中清除应用本地数据，并在系统设置中管理备份。清除应用数据不会取消或退款 Play 订单；请通过 Google Play 管理购买。导出文件会保留在你选择的位置，直到你自行删除。</p><p>隐私问题或服务端故障回报相关请求可联系 <a href="mailto:privacy@roamdial.com">privacy@roamdial.com</a>；请提供大致时间、电台与错误信息以协助定位，不需要提供支付密码或银行卡资料。电台和版权请求请联系 <a href="mailto:hello@roamdial.com">hello@roamdial.com</a>。</p><h2>可选账号与云同步</h2><p>你可以通过 Apple、Google 或邮箱验证码登录，同步收藏的电台和歌曲，并在多设备使用账号 Pro 权益。RoamDial 会保存账号编号、登录提供方编号、邮箱（含 Apple 隐藏邮箱）、提供的姓名及头像网址、登录与会话信息、用于删除账号时撤销授权的加密 Apple refresh token，以及收藏资料库（包括自定义电台名称、地址和歌曲资料）。验证码由 Resend 发信；Apple、Google 按各自政策处理登录流程。我们不会收到你的 Apple 或 Google 密码。</p><p>将购买关联到账号时，服务器会核验并保存交易标识、购买来源、权益状态及可获得的购买元数据，以提供跨端 Pro；我们不接收银行卡信息。账号资料与云端收藏保存至你在「设置 → 账号与云同步 → 删除账号」删除账号。绑定 Apple 的账号会先撤销 Apple 授权，失败时保留账号并提示重试。删除会移除账号、登录身份、会话、加密 Apple refresh token、云端收藏和关联 Pro 权益记录，本机及 iCloud 副本保留。卸载或退出登录不会删除账号，也不会退款。独立的发码防滥用记录、支付订单与诊断记录可能保留，可联系 privacy@roamdial.com 处理。账号数据用于应用功能，不用于广告跟踪。</p></section>
+</main>
+<script>
+  (function () {
+    var KEY_L = 'roamdial.lang', KEY_C = 'roamdial.consent';
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+    var q = new URLSearchParams(location.search).get('lang');
+    function ok(x) { return x === 'zh' || x === 'en' || x === 'ja'; }
+    var nl = navigator.language || '', s = get(KEY_L);
+    var l = ok(q) ? q : ok(s) ? s : /^zh/i.test(nl) ? 'zh' : /^ja/i.test(nl) ? 'ja' : 'en';
+    function apply(x) {
+      l = x; document.documentElement.lang = x === 'zh' ? 'zh-CN' : x;
+      document.title = x === 'zh' ? '隐私说明 · RoamDial' : x === 'ja' ? 'プライバシーについて · RoamDial' : 'Privacy · RoamDial';
+      document.querySelectorAll('[data-set]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set') === x); });
+    }
+    function state() {
+      var c = get(KEY_C);
+      document.getElementById('state-en').textContent = c === 'granted' ? 'Your choice: allowed' : c === 'denied' ? 'Your choice: not allowed' : 'No choice saved on this browser';
+      document.getElementById('state-zh').textContent = c === 'granted' ? '当前：已同意' : c === 'denied' ? '当前：未同意' : '这个浏览器还没有保存选择';
+      document.getElementById('state-ja').textContent = c === 'granted' ? '現在：許可しています' : c === 'denied' ? '現在：許可していません' : 'このブラウザにはまだ選択が保存されていません';
+    }
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { set(KEY_L, b.getAttribute('data-set')); apply(b.getAttribute('data-set')); }; });
+    // 清掉选择回到首页：需要问的地区会重新出现同意提示
+    document.querySelectorAll('[data-reset]').forEach(function (b) { b.onclick = function () { set(KEY_C, null); location.href = '/'; }; });
+    apply(l); state();
+  })();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;f55b1a97ff7447859d40657192dbdea9&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

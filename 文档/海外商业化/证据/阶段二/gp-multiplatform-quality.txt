@@ -1,0 +1,45 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Android multi-platform app quality guidelines
+
+To ensure a seamless user experience across Cars, TV, and Wear platforms, please consult the following compatibility checklists and tests as you design and build your application.
+
+Login credential requirements
+
+To ensure your app can be properly reviewed for compliance with Developer Program policies, you must provide the necessary information for our team to log in and access all app functionality, per Play Console requirements. You can provide these details in the Play Console.
+
+Note the following requirements when providing sign-in details:
+
+Login details: Provide login details that are active and work everywhere. If your app has content that changes based on a user's location, provide login details that let us see all app content.
+Two-step verification: If you can't turn off two-step verification for your test account, make sure we can get verification codes without contacting you. For example, you can provide a shared email inbox.
+Multiple roles and premium features: If your app has different user roles (like a driver and a passenger), provide login details for each role. Make sure the test account has access to all premium or paid features so we don't get blocked by a paywall.
+QR codes and other tokens: If your app needs a QR code, barcode, or other token to sign in, upload it in the "App access" section.
+
+For more details, read, Play Console app access requirements (App access login credentials).
+
+Android Automotive App
+Android Auto App
+Android Wear Apps
+Android TV Apps
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Play Console Help
+Android multi-platform app quality guidelines
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

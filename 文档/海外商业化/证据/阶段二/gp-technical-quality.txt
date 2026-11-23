@@ -1,0 +1,103 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Play Console technical quality requirements
+
+Google Play technical quality requirements help to ensure high quality experiences for users of your apps on Google Play, as part of the four pillars of Android app quality.
+
+Technical quality requirements on Google Play are organized into two categories:
+
+Current requirements: Requirements that are actively enforced today. Meeting these standards is essential for maintaining your app's stability, performance, and discoverability on Google Play.
+Upcoming requirements: New standards announced in advance. While these are not yet mandated, you should use the transition period to evaluate your app, integrate recommended tools and APIs, and work towards meeting the requirements before enforcement begins.
+Upcoming requirements
+
+As announced on August 26, 2026, there are upcoming technical quality requirements for apps and games that publish on Google Play. This HC article provides more details on the technical thresholds and aims to help you understand and prepare for the new requirements before they take effect.
+
+Reduced memory usage
+
+From February 2027, apps and games on Play will need to meet new bad behavior thresholds. See below for specific details.
+
+Code optimization
+
+From February 2027, apps and games on Play will need to meet optimization thresholds. See below for specific details.
+
+Zero-Tap Sign-In Restoration
+
+From April 2027, apps on Play will need to support zero-tap restore credentials. See below for specific details.
+
+Reduced memory usage
+DEX Code optimization
+Zero-tap sign-in restoration
+Upcoming Requirement FAQs
+
+Memory requirements
+
+Zero-Tap Sign-In Restoration
+
+Others
+
+Useful resources
+Code optimization
+Enable app optimization with R8 | App quality | Android Developers
+Use R8 in full mode | App quality | Android Developers
+Use R8 Configuration Analyzer | App quality | Android Developers
+Memory usage (Anonymous RSS + Swap)
+Memory usage (anonymous RSS + swap) | App quality | Android Developers
+Bitmap memory usage
+Bitmap memory usage | App quality | Android Developers 
+Restore Credentials
+Understanding Restore Credentials
+Official Guides: Implement Restore Credentials
+Testing Materials: Test Restore Credentials in Android Studio
+Real-World Impact Case Study: How Uber Reduced Manual Logins by 4M Per Year
+Skills
+
+Skills are AI-optimized, modular instructions and resources that help LLMs better understand and execute specific patterns that follow the best practices and guidance on Android development from developer.android.com. You can use these through the Android CLI or other LLM-based tooling.
+
+R8 Analysis Skill: Analyzes an app’s R8 configuration and keep rules
+Perfetto AI Skills: Use for interpreting heap dumps and getting actionable suggestions to improve memory performance
+Android Profiler Skill: Use for interpreting heap dumps and traces and getting actionable suggestions to improve memory performance
+Restore Credentials Skill: Use for help integrating and testing your restore credentials setup
+Current Requirements
+
+Existing Google Play technical requirements include bad-behavior thresholds across a set of core vitals, as well as requirements relating to the app bundle you upload into Play Console.
+
+Core Vitals and Stability
+
+Technical Requirements
+
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Play Console Help
+Paid apps, in-app products & subscriptions
+Understand your release performance and get recommendations on the Test and release overview
+Set up an open, closed, or internal test
+Run A/B tests on your store listing
+Use a pre-launch report to identify issues
+Understand your pre-launch report
+Get a high-level view of your app’s growth performance and opportunities
+Deobfuscate or symbolicate crash stack traces
+View reports, statistics, and insights
+Optimize your app’s size and stay within Google Play app size limits
+Verify and maintain deep links
+Test in-app billing and Age Signals API with application licensing
+Receive performance notifications
+Share app bundles and APKs internally
+Play Console technical quality requirements
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

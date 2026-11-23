@@ -1,0 +1,31 @@
+{
+  "rdapConformance" : [ "icann_rdap_response_profile_1", "icann_rdap_technical_implementation_guide_1", "rdap_level_0" ],
+  "notices" : [ {
+    "description" : [ "Service subject to Terms of Use." ],
+    "title" : "Terms of Service",
+    "links" : [ {
+      "href" : "https://sgnic.sg/domain-registration/policies-agreements/revised-policy-documents",
+      "rel" : "related",
+      "type" : "text/html"
+    } ]
+  }, {
+    "description" : [ "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf" ],
+    "title" : "RDDS Inaccuracy Complaint Form",
+    "links" : [ {
+      "href" : "https://icann.org/wicf",
+      "rel" : "related",
+      "type" : "text/html"
+    } ]
+  }, {
+    "description" : [ "----------------------------------------------------------------------\nSGNIC WHOIS Server\n----------------------------------------------------------------------\n\nThis data is provided for information purposes only." ],
+    "title" : "Legal Notice",
+    "links" : [ {
+      "href" : "",
+      "rel" : "related",
+      "type" : "text/html"
+    } ]
+  } ],
+  "errorCode" : 404,
+  "title" : "Domain not found",
+  "description" : [ "Domain not found" ]
+}

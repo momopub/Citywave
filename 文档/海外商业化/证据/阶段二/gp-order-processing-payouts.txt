@@ -1,0 +1,46 @@
+Skip to main content
+Play Console Help
+Sign in
+Help Center
+Community
+Announcements
+Play Console
+Play Console HelpPolicy Center
+
+You can now request help from the Help page in your Play Console account.  If you don't have access to Play Console, ask your account admin for an invite.
+
+Order processing and payouts
+Buyer cancellations
+
+Buyers will have two hours to cancel after purchasing an app or game from Google Play. After this cancellation period expires, Google automatically charges the card and initiates payments to your account based on the applicable payout schedule.
+
+Monthly payouts and reporting
+
+Any orders processed, refunded, or charged-back from the 1st of a given month to the end of the month will get paid out around the 15th of the following month. Note that it may take several days for your bank to credit your account. To learn more about turnaround time for electronically deposited funds, please contact your financial institution.
+
+Locations that receive payouts via wire transfer
+
+In certain locations, Google Play merchants will receive payouts through a wire transfer from Google. For more information, go to receiving payouts via wire transfer.
+
+Payout timelines and minimums
+The Payments profile page (Manage account > Play apps settings > Monetization settings > Payments profile) in Play Console is not updated in real time and will update within 24 hours of a payout.
+Google doesn't initiate deposits on weekends or banking holidays. For example, if you charge an order on a Thursday, Friday, or Saturday, your deposit will be initiated on Monday. If Monday is a banking holiday, your deposit will be initiated on Tuesday.
+Your earned balance at the time of payout must meet a minimum, based on how you receive payouts:
+Merchants who receive local-currency payouts: US$1
+Merchants who receive USD wire-transfer payouts: US$100
+Give feedback about this article
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Contact us
+Tell us more and we’ll help you get there
+Revenue
+Review your app's revenue and buyer data
+Use Play Console app to track app performance
+Order processing and payouts
+Offer apps, in-app products, and subscriptions in multiple currencies
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎

@@ -1,0 +1,39 @@
+RoamDial
+EN
+中文
+日本語
+About RoamDial
+Follow the stream, forget how far.
+— Tao Yuanming, "The Peach Blossom Spring"
+
+Every radio station is a small window into a place: its language, its news, its ads, the songs someone there picked this morning. RoamDial makes it easy to open one — press play and see where you land.
+
+What we care about
+Sound first. Play, next station and save are always within reach. The sky behind them is there to explore, never in the way.
+Browse by sound. Stations are laid out by genre as a sky you can wander, not only pinned to a map.
+Honest. We only show what we can actually get: no fake waveforms when a station's audio can't be read, no city when we only know the country, bitrates exactly as each station reports them.
+Keeps playing. When one stream of a station fails, we try its next one.
+What it isn't
+
+It isn't a music service and doesn't promise every station on earth. What you hear is whatever each station is broadcasting right now. No account is required to listen, and there are no ads.
+
+RoamDial is solely a client-side playback and directory indexing tool for publicly available online audio streams. It does not store, produce, or rebroadcast any audio content; all broadcast content is independently provided by and the sole responsibility of each respective radio station.
+
+Where it comes from
+
+The station directory comes from Radio Browser, a community-run database; places come from GeoNames. Audio streams directly from each station's own server. See Privacy for what data goes where.
+
+Contact
+
+A broken station, a wrong location, an idea — all welcome: hello@roamdial.com
+
+Updates and new features: @RoamDial on X
+
+Listen on mobile: RoamDial on the App Store (iOS) · Android APK
+
+Browse radio stations by country.
+
+Download on the
+App Store
+Direct download
+Android APK
