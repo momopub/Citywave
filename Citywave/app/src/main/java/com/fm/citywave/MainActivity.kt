@@ -48,6 +48,7 @@ import com.fm.citywave.ui.filters.FiltersScreen
 import com.fm.citywave.ui.home.HomeScreen
 import com.fm.citywave.ui.search.SearchScreen
 import com.fm.citywave.ui.settings.SettingsScreen
+import com.fm.citywave.ui.stations.StationListScreen
 import com.fm.citywave.ui.tools.ToolsMenu
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -70,6 +71,8 @@ class MainActivity : Activity(), Shell {
         const val IDLE_MS = 60_000L
         /** 首页再按一次返回键的窗口。 */
         const val EXIT_MS = 2_000L
+        /** 「全部记录」只展示最近这么多条。 */
+        const val RECENTS_MAX = 20
         const val TAG = "CitywaveKey"
     }
 
@@ -264,6 +267,11 @@ class MainActivity : Activity(), Shell {
             "countries" -> CountriesScreen(this)
             "cities" -> CitiesScreen(this, store.lastCountry)
             "favorites" -> FavoritesScreen(this)
+            "recents" -> StationListScreen(
+                this, "recents", "最近听过", "最近播放的 20 条记录",
+                saved = store.recents().take(RECENTS_MAX).map { repo.saved(it) },
+                empty = "还没有收听记录",
+            )
             "filters" -> FiltersScreen(this)
             "settings" -> SettingsScreen(this)
             "search" -> SearchScreen(this)

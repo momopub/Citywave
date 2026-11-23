@@ -197,6 +197,43 @@ object W {
         return card
     }
 
+    /** 首页「最近收听」用的小卡片：国旗 + 台名 + 国家·城市。 */
+    fun recentTile(
+        ctx: Context,
+        cc: String,
+        title: String,
+        subtitle: String,
+        onClick: () -> Unit,
+    ): LinearLayout {
+        val card = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(Ui.u(ctx, 0.95f), 0, Ui.u(ctx, 0.9f), 0)
+        }
+        val flag = Ui.FlagBox(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(Ui.u(ctx, 2.35f), Ui.u(ctx, 1.62f))
+        }
+        flag.set(cc)
+        card.addView(flag)
+
+        val texts = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                .apply { leftMargin = Ui.u(ctx, 0.85f) }
+        }
+        texts.addView(Ui.text(ctx, title, 1.5f, C.text, 500))
+        if (subtitle.isNotEmpty()) {
+            texts.addView(Ui.text(ctx, subtitle, 1.24f, C.dim, 400).apply {
+                setPadding(0, Ui.u(ctx, 0.2f), 0, 0)
+            })
+        }
+        card.addView(texts)
+        Ui.attachFocus(card, 1.5f, scale = 1.02f)
+        card.setOnClickListener { onClick() }
+        card.tag = "card"
+        return card
+    }
+
     /** 子页面标题：大标题 + 副标题，右侧留一个插槽放操作。 */
     fun pageHeader(ctx: Context, title: String, subtitle: String): Pair<LinearLayout, LinearLayout> {
         val head = LinearLayout(ctx).apply {

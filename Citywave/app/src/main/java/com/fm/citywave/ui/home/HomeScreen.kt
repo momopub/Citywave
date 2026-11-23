@@ -13,7 +13,6 @@ import com.fm.citywave.ui.Screen
 import com.fm.citywave.ui.Shell
 import com.fm.citywave.ui.Ui
 import com.fm.citywave.ui.W
-import com.fm.citywave.ui.cities.CitiesScreen
 
 /**
  * 首页：现在听什么（大标题 + 收藏/播放/下一个）+ 三个快捷入口 + 热门国家。
@@ -34,6 +33,8 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
     private lateinit var playGlyph: Glyph
     private lateinit var playLabel: TextView
     private lateinit var playButton: View
+    private lateinit var recentRow: LinearLayout
+    private var recentsSig: String? = null
     private var firstShow = true
 
     override fun build(): View {
@@ -49,16 +50,16 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             )
         }
-        hero.addView(Ui.text(ctx, "现在听什么？", 1.62f, C.dim, 400))
-        title = Ui.text(ctx, "随机听", 3.95f, C.text, 700).apply {
-            setPadding(0, Ui.u(ctx, 0.35f), 0, 0)
+        hero.addView(Ui.text(ctx, "现在听什么？", 1.6f, C.dim, 400))
+        title = Ui.text(ctx, "随机听", 3.9f, C.text, 700).apply {
+            setPadding(0, Ui.u(ctx, 0.28f), 0, 0)
         }
         hero.addView(title)
 
         val metaRow = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, Ui.u(ctx, 0.55f), 0, 0)
+            setPadding(0, Ui.u(ctx, 0.4f), 0, 0)
         }
         metaRow.addView(Glyph(ctx, Glyph.Kind.PIN, C.accent, 1.5f).apply {
             layoutParams = LinearLayout.LayoutParams(Ui.u(ctx, 1.5f), Ui.u(ctx, 1.5f))
@@ -85,7 +86,7 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
         hero.addView(metaRow)
 
         hint = Ui.text(ctx, "", 1.45f, Ui.dim(C.dim, 0.9f), 400).apply {
-            setPadding(0, Ui.u(ctx, 0.85f), 0, 0)
+            setPadding(0, Ui.u(ctx, 0.55f), 0, 0)
         }
         hero.addView(hint)
 
@@ -93,11 +94,11 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
         val controls = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.BOTTOM
-            setPadding(0, Ui.u(ctx, 1.0f), 0, 0)
+            setPadding(0, Ui.u(ctx, 0.7f), 0, 0)
             clipChildren = false
         }
         // 三个按钮共用同一个方形槽：圆心、文字都在同一条水平线上。
-        val slot = 8.6f
+        val slot = 7.6f
         val fav = W.circleAction(
             ctx, Glyph.Kind.HEART, "收藏", 4.35f, 2.0f, { toggleFav() },
             slotU = slot,
@@ -149,44 +150,71 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
                 else -> ({ shell.openRoot("countries") })
             }
             val card = W.quickCard(ctx, kind, tint, labels.first, labels.second, action)
-            quick.addView(card, LinearLayout.LayoutParams(0, Ui.u(ctx, 7.2f), 1f).apply {
+            quick.addView(card, LinearLayout.LayoutParams(0, Ui.u(ctx, 6.7f), 1f).apply {
                 if (i > 0) leftMargin = Ui.u(ctx, 1.2f)
             })
         }
         root.addView(quick, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { topMargin = Ui.u(ctx, 1.2f) })
+        ).apply { topMargin = Ui.u(ctx, 0.95f) })
 
-        // ---------------------------------------------------------- 热门国家
-        val hotHead = LinearLayout(ctx).apply {
+        // ---------------------------------------------------------- 最近收听
+        val recentHead = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, Ui.u(ctx, 1.1f), 0, Ui.u(ctx, 0.6f))
+            setPadding(0, Ui.u(ctx, 0.8f), 0, Ui.u(ctx, 0.4f))
         }
-        hotHead.addView(Ui.text(ctx, "热门国家", 1.72f, C.text, 600))
-        hotHead.addView(View(ctx), LinearLayout.LayoutParams(0, 1, 1f))
-        hotHead.addView(W.smallPill(ctx, "全部国家") { shell.openRoot("countries") })
-        root.addView(hotHead)
+        recentHead.addView(Ui.text(ctx, "最近收听", 1.72f, C.text, 600))
+        recentHead.addView(View(ctx), LinearLayout.LayoutParams(0, 1, 1f))
+        recentHead.addView(W.smallPill(ctx, "全部记录") { shell.openRoot("recents") })
+        root.addView(recentHead)
 
-        val hotRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        val hot = shell.repo.hot.take(5)
-        hot.forEachIndexed { i, cc ->
-            val country = shell.repo.country(cc) ?: return@forEachIndexed
-            val tile = W.countryTile(
-                ctx, cc, country.zh, country.n,
-                onClick = {
-                    shell.store.lastCountry = cc
-                    shell.push(CitiesScreen(shell, cc))
-                },
-            )
-            hotRow.addView(tile, LinearLayout.LayoutParams(0, Ui.u(ctx, 5.9f), 1f).apply {
+        recentRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        root.addView(recentRow, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+        refreshRecents()
+        return root
+    }
+
+    /** 最近收听：最多 5 张。列表变了才重建，免得顺手把焦点也弄丢。 */
+    private fun refreshRecents() {
+        if (!::recentRow.isInitialized) return
+        // 焦点还在这一排里时不重建，免得刚播完就把焦点弄丢
+        if (recentRow.findFocus() != null) return
+        val recents = shell.store.recents()
+        val sig = recents.joinToString("|") { "${it.id}@${it.ts}" }
+        if (sig == recentsSig) return
+        recentsSig = sig
+        recentRow.removeAllViews()
+
+        if (recents.isEmpty()) {
+            recentRow.addView(Ui.text(
+                ctx, "听过一个台之后，这里会留下最近收听的电台", 1.36f, C.dim, 400
+            ).apply {
+                background = Ui.glass(ctx, 1.5f)
+                setPadding(Ui.u(ctx, 1.2f), 0, Ui.u(ctx, 1.2f), 0)
+            }, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Ui.u(ctx, 5.3f)
+            ))
+            return
+        }
+
+        val pool = recents.map { shell.repo.saved(it) }
+        pool.take(5).forEachIndexed { i, st ->
+            val place = listOf(st.cityZh, st.countryZh).filter { it.isNotEmpty() }
+                .joinToString(" · ")
+            val tile = W.recentTile(ctx, st.cc, st.name, place) { play(st, pool) }
+            recentRow.addView(tile, LinearLayout.LayoutParams(0, Ui.u(ctx, 5.3f), 1f).apply {
                 if (i > 0) leftMargin = Ui.u(ctx, 1.0f)
             })
         }
-        root.addView(hotRow, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ))
-        return root
+        // 不满 5 个时补几个空的占位，免得剩下几张卡被拉宽
+        for (i in pool.size until 5) {
+            recentRow.addView(View(ctx), LinearLayout.LayoutParams(0, Ui.u(ctx, 5.3f), 1f).apply {
+                leftMargin = Ui.u(ctx, 1.0f)
+            })
+        }
     }
 
     // -------------------------------------------------------------- 状态同步
@@ -225,6 +253,15 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
             return
         }
         shell.toggleFavorite(st)
+    }
+
+    /** 首页点「最近收听」的卡片：把这个台连同最近记录一起排进播放队列。 */
+    private fun play(st: Station, pool: List<Station>) {
+        shell.player.play(st, saved = pool)
+        val saved = shell.repo.toSaved(st)
+        shell.store.lastStation = saved
+        shell.store.pushRecent(saved)
+        shell.refreshChrome()
     }
 
     override fun onShown() {
@@ -276,6 +313,8 @@ class HomeScreen(private val shell: Shell) : Screen("home") {
         playGlyph.kind = if (active) Glyph.Kind.PAUSE else Glyph.Kind.PLAY
         playGlyph.invalidate()
         playLabel.text = if (active) "暂停" else "播放"
+
+        refreshRecents()
     }
 
     private fun showLive(text: String, accent: Boolean) {
