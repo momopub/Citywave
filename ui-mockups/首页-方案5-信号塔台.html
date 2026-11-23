@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Citywave 首页 · 方案 5 信号塔台 + 向外发射电波</title>
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<div class="screen">
+  <div class="bg"></div>
+  <div class="bg-glow-blue"></div>
+  <div class="bg-glow-warm"></div>
+  <div class="bg-arc bg-arc-1"></div>
+  <div class="bg-arc bg-arc-2"></div>
+
+  <div class="inner">
+    <!-- 顶栏 -->
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-ring"></div>
+        <div class="logo-name">Citywave</div>
+      </div>
+      <div class="grow"></div>
+      <div class="circle cir-415"><i class="ico ico-mag"></i></div>
+      <div class="gap-075"></div>
+      <div class="circle cir-415"><i class="ico ico-gear"></i></div>
+      <div class="clock">
+        <div class="clock-time">21:40</div>
+        <div class="clock-date">10月29日 星期三</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-kicker">现在听什么？</div>
+          <div class="hero-title">随机听</div>
+          <div class="hero-meta">
+            <i class="ico ico-pin"></i>
+            <span class="txt">全世界</span>
+          </div>
+          <div class="hero-hint">按确定，随机落一个台</div>
+
+          <div class="hero-controls">
+            <div class="slot">
+              <div class="btn btn-glass btn-fav"><i class="ico ico-heart"></i></div>
+              <div class="slot-label">收藏</div>
+            </div>
+            <div class="slot">
+              <div class="play-wrap">
+                <div class="btn btn-play"><i class="ico ico-play"></i></div>
+              </div>
+              <div class="slot-label hot">播放</div>
+            </div>
+            <div class="slot">
+              <div class="btn btn-glass btn-next"><i class="ico ico-next"></i></div>
+              <div class="slot-label">下一个</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案 5：信号塔台 + 向外发射电波 -->
+        <div class="art">
+          <div class="art-col">
+            <div class="tower-wrap">
+              <div class="tower-halo"></div>
+              <svg class="tower-svg" viewBox="0 0 440 470" xmlns="http://www.w3.org/2000/svg">
+                <!-- 塔基柔光 -->
+                <ellipse class="base-glow" cx="220" cy="446" rx="78" ry="9"/>
+                <line class="ground" x1="120" y1="446" x2="320" y2="446"/>
+
+                <!-- 塔身格构 -->
+                <g class="mast">
+                  <!-- 两条主腿 -->
+                  <line x1="211.0" y1="160" x2="176.0" y2="440"/>
+                  <line x1="229.0" y1="160" x2="264.0" y2="440"/>
+                  <!-- 横撑 + 交叉斜撑 -->
+                  <line x1="211.0" y1="160" x2="229.0" y2="160"/>
+                  <line x1="211.0" y1="160" x2="234.8" y2="206"/>
+                  <line x1="229.0" y1="160" x2="205.2" y2="206"/>
+                  <line x1="205.2" y1="206" x2="234.8" y2="206"/>
+                  <line x1="205.2" y1="206" x2="240.6" y2="253"/>
+                  <line x1="234.8" y1="206" x2="199.4" y2="253"/>
+                  <line x1="199.4" y1="253" x2="240.6" y2="253"/>
+                  <line x1="199.4" y1="253" x2="246.5" y2="300"/>
+                  <line x1="240.6" y1="253" x2="193.5" y2="300"/>
+                  <line x1="193.5" y1="300" x2="246.5" y2="300"/>
+                  <line x1="193.5" y1="300" x2="252.2" y2="346"/>
+                  <line x1="246.5" y1="300" x2="187.8" y2="346"/>
+                  <line x1="187.8" y1="346" x2="252.2" y2="346"/>
+                  <line x1="187.8" y1="346" x2="258.1" y2="393"/>
+                  <line x1="252.2" y1="346" x2="181.9" y2="393"/>
+                  <line x1="181.9" y1="393" x2="258.1" y2="393"/>
+                  <line x1="181.9" y1="393" x2="264.0" y2="440"/>
+                  <line x1="258.1" y1="393" x2="176.0" y2="440"/>
+                </g>
+
+                <!-- 塔顶天线杆 + 小横臂 -->
+                <g class="mast thin">
+                  <line x1="220" y1="140" x2="220" y2="160"/>
+                  <line x1="206" y1="170" x2="234" y2="170"/>
+                  <line x1="206" y1="170" x2="210" y2="162"/>
+                  <line x1="234" y1="170" x2="230" y2="162"/>
+                </g>
+
+                <!-- 塔身信号点 -->
+                <circle class="pulse-dot" cx="220" cy="170" r="2.6" style="animation-delay: 0.25s;"/>
+                <circle class="pulse-dot" cx="220" cy="253" r="2.6" style="animation-delay: 0.55s;"/>
+                <circle class="pulse-dot" cx="220" cy="346" r="2.6" style="animation-delay: 0.85s;"/>
+
+                <!-- 向外发射的电波：塔尖左右各三组短弧 -->
+                <path class="wave w1 d1" d="M 174.1 107.9 A 56 56 0 0 0 174.1 172.1"/>
+                <path class="wave w1 d1" d="M 265.9 107.9 A 56 56 0 0 1 265.9 172.1"/>
+                <path class="wave w2 d2" d="M 147.9 89.5 A 88 88 0 0 0 147.9 190.5"/>
+                <path class="wave w2 d2" d="M 292.1 89.5 A 88 88 0 0 1 292.1 190.5"/>
+                <path class="wave w3 d3" d="M 121.7 71.1 A 120 120 0 0 0 121.7 208.9"/>
+                <path class="wave w3 d3" d="M 318.3 71.1 A 120 120 0 0 1 318.3 208.9"/>
+
+                <!-- 塔尖信号灯 -->
+                <circle class="beacon" cx="220" cy="132" r="4.6"/>
+                <circle class="beacon-ring" cx="220" cy="132" r="6"/>
+              </svg>
+            </div>
+            <div class="art-caption">正在发射 · 全球 33,583 个电台</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- 快捷入口 -->
+      <div class="quick">
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(255,105,71,0.94), rgba(255,105,71,0.69));">
+            <i class="ico ico-play" style="width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);background:#fff;"></i>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">随机听</div>
+            <div class="qsub">在全世界发现新的声音</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(62,123,250,0.94), rgba(62,123,250,0.69));">
+            <i class="ico ico-heart" style="width:calc(var(--u)*2.1);height:calc(var(--u)*1.95);background:#fff;"></i>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">我的收藏</div>
+            <div class="qsub">收听你喜欢的电台</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="qcard">
+          <div class="qtile" style="background: linear-gradient(135deg, rgba(53,192,139,0.94), rgba(53,192,139,0.69));">
+            <div style="width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;border:2px solid #fff;position:relative;">
+              <div style="position:absolute;inset:26%;border-radius:50%;border:2px solid #fff;"></div>
+            </div>
+          </div>
+          <div class="qtexts">
+            <div class="qtitle">探索国家</div>
+            <div class="qsub">发现全球各地的电台</div>
+          </div>
+          <i class="ico ico-chev"></i>
+        </div>
+      </div>
+
+      <!-- 热门国家 -->
+      <div class="hothead">
+        <h2>热门国家</h2>
+        <div class="grow"></div>
+        <div class="pill">全部国家</div>
+      </div>
+      <div class="hottiles">
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/cn.png" alt="CN">
+          <div class="tile-texts"><div class="tile-name">中国</div><div class="tile-count">1.6K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/us.png" alt="US">
+          <div class="tile-texts"><div class="tile-name">美国</div><div class="tile-count">4.5K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/de.png" alt="DE">
+          <div class="tile-texts"><div class="tile-name">德国</div><div class="tile-count">2.9K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/fr.png" alt="FR">
+          <div class="tile-texts"><div class="tile-name">法国</div><div class="tile-count">2.0K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+        <div class="tile">
+          <img src="../Citywave/app/src/main/assets/flags/gb.png" alt="GB">
+          <div class="tile-texts"><div class="tile-name">英国</div><div class="tile-count">1.3K 个电台</div></div>
+          <i class="ico ico-chev"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tag">方案 5 · 信号塔台 + 向外发射电波</div>
+</div>
+</body>
+</html>
