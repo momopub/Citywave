@@ -56,6 +56,19 @@ class Store(context: Context) {
         get() = prefs.getInt("countrySort", 0)
         set(value) = prefs.edit().putInt("countrySort", value).apply()
 
+    /**
+     * 随机听范围：选中的国家 ISO2。空集合 = 不限国家。
+     * 和筛选面板里的国家条件是「取交集」关系，这里只负责范围本身。
+     */
+    var randomCountries: Set<String>
+        get() = prefs.getStringSet("randomCcs", null)?.toSet() ?: emptySet()
+        set(value) = prefs.edit().putStringSet("randomCcs", value).apply()
+
+    /** 无操作后进屏保的分钟数；0 = 关闭。 */
+    var screensaverMinutes: Int
+        get() = prefs.getInt("screensaverMin", 10)
+        set(value) = prefs.edit().putInt("screensaverMin", value.coerceAtLeast(0)).apply()
+
     var filters: Filters
         get() = prefs.getString("filters", null)?.let { raw ->
             runCatching {

@@ -13,7 +13,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.provider.Settings
-import android.util.Log
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
@@ -47,6 +46,7 @@ import com.fm.citywave.ui.favorites.FavoritesScreen
 import com.fm.citywave.ui.filters.FiltersScreen
 import com.fm.citywave.ui.home.HomeScreen
 import com.fm.citywave.ui.search.SearchScreen
+import com.fm.citywave.ui.settings.RandomRangeScreen
 import com.fm.citywave.ui.settings.SettingsScreen
 import com.fm.citywave.ui.stations.StationListScreen
 import com.fm.citywave.ui.tools.ToolsMenu
@@ -67,12 +67,12 @@ class MainActivity : Activity(), Shell {
         const val PAD_V_U = 1.9f
         const val TOP_U = 6.4f
         const val NOW_U = 6.8f
-        /** 无操作多久进系统屏保。 */
-        const val IDLE_MS = 60_000L
         /** 首页再按一次返回键的窗口。 */
         const val EXIT_MS = 2_000L
         /** 「全部记录」只展示最近这么多条。 */
         const val RECENTS_MAX = 20
+        /** 屏保倒计时的检查间隔：只比一次时间和设置，开销可以忽略。 */
+        const val IDLE_TICK_MS = 5_000L
         const val TAG = "CitywaveKey"
     }
 
@@ -101,7 +101,16 @@ class MainActivity : Activity(), Shell {
         toolsForFocus()
     }
     private val disarmBack = Runnable { backArmed = false }
-    private val idle = Runnable { startSystemScreensaver() }
+    private var saver: com.fm.citywave.ui.ScreensaverView? = null
+    private var preSaverFocus: View? = null
+    /** 最后一次「真按键」的时间，屏保倒计时用它算，跟界面刷新无关。 */
+    private var lastInputAt = 0L
+    private val idle = object : Runnable {
+        override fun run() {
+            if (enterScreensaverIfIdle()) return
+            main.postDelayed(this, IDLE_TICK_MS)
+        }
+    }
     private val volumeObserver = object : ContentObserver(main) {
         override fun onChange(selfChange: Boolean) {
             if (::nowBar.isInitialized) nowBar.updateVolume()
@@ -273,6 +282,7 @@ class MainActivity : Activity(), Shell {
                 empty = "还没有收听记录",
             )
             "filters" -> FiltersScreen(this)
+            "randomRange" -> RandomRangeScreen(this)
             "settings" -> SettingsScreen(this)
             "search" -> SearchScreen(this)
             else -> HomeScreen(this)
@@ -331,6 +341,7 @@ class MainActivity : Activity(), Shell {
         tag == "countries" -> "国家与地区"
         tag == "favorites" -> "我的收藏"
         tag == "filters" -> "筛选"
+        tag == "randomRange" -> "随机听范围"
         tag == "settings" -> "设置"
         tag == "search" -> "搜索"
         tag == "cities" -> store.lastCountry.let { repo.country(it)?.zh ?: "城市" }
@@ -393,13 +404,30 @@ class MainActivity : Activity(), Shell {
     }
 
     override fun randomPlay() {
-        val f = store.filters
+        val f = randomScope()
         val station = repo.random(f)
         if (station == null) {
-            toast("这个范围里没有电台")
+            toast(
+                if (store.randomCountries.isEmpty()) "这个范围里没有电台"
+                else "选中的国家里没有电台，去设置放宽范围"
+            )
             return
         }
         playStation(station, repo.filtered(f))
+    }
+
+    /**
+     * 随机听的实际范围 = 筛选面板的条件 + 设置里的「随机听范围」国家。
+     * 两个国家条件都存在时取交集，避免出现「设置里选了 3 国却随机到别处」。
+     */
+    private fun randomScope(): com.fm.citywave.model.Filters {
+        val base = store.filters
+        val ccs = store.randomCountries
+        if (ccs.isEmpty()) return base
+        val picked = ccs.mapNotNull { repo.countryIndex(it).takeIf { i -> i >= 0 } }.toSet()
+        if (picked.isEmpty()) return base
+        val merged = if (base.countries.isEmpty()) picked else base.countries.intersect(picked)
+        return base.copy(countries = merged)
     }
 
     override fun toggleFavorite(station: Station) {
@@ -420,6 +448,14 @@ class MainActivity : Activity(), Shell {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (!uiReady) return super.dispatchKeyEvent(event)
+        // 屏保期间任何按键都只用来退出，不要再触发后面的播放 / 返回
+        if (saver != null) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                dismissScreensaver()
+                resetIdle()
+            }
+            return true
+        }
         if (event.action == KeyEvent.ACTION_DOWN) resetIdle()
         val down = event.action == KeyEvent.ACTION_DOWN
 
@@ -580,19 +616,51 @@ class MainActivity : Activity(), Shell {
 
     // -------------------------------------------------------------- 屏保
 
-    /** 任何按键都重置倒计时；只有在前台时才排。 */
+    /**
+     * 记一次「用户真的按了键」。倒计时只认这个，界面刷新（播放状态、列表刷新）不算，
+     * 否则电台一直在缓冲/切状态，屏保永远等不到。
+     */
     private fun resetIdle() {
+        lastInputAt = android.os.SystemClock.elapsedRealtime()
         main.removeCallbacks(idle)
-        if (hasWindowFocus()) main.postDelayed(idle, IDLE_MS)
+        main.postDelayed(idle, IDLE_TICK_MS)
     }
 
-    /** 调起系统屏保：SystemUI 的 Somnambulator 会去启动用户在系统设置里选的 Dream。 */
-    private fun startSystemScreensaver() {
-        val intent = Intent(Intent.ACTION_MAIN)
-            .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        runCatching { startActivity(intent) }
-            .onFailure { Log.w(TAG, "系统屏保调不起来：$it") }
+    /** 到点就起屏保，返回 true 表示已经进屏保，ticker 不用再排。 */
+    private fun enterScreensaverIfIdle(): Boolean {
+        if (saver != null) return true
+        if (isFinishing || !hasWindowFocus()) return false
+        // 弹层开着的时候先不进屏保，免得一屏盖住用户正在看的窗口
+        if (overlay.isShowing) return false
+        val minutes = runCatching { store.screensaverMinutes }.getOrDefault(10)
+        if (minutes <= 0) return false
+        val idleMs = android.os.SystemClock.elapsedRealtime() - lastInputAt
+        if (idleMs < minutes * 60_000L) return false
+        showScreensaver()
+        return true
+    }
+
+    private fun showScreensaver() {
+        if (saver != null || !::rootBox.isInitialized) return
+        val view = com.fm.citywave.ui.ScreensaverView(this)
+        val st = player.current ?: lastStationOrNull
+        view.bind(st?.name)
+        preSaverFocus = currentFocus
+        rootBox.addView(view, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        saver = view
+        hideSystemUi()
+    }
+
+    private fun dismissScreensaver() {
+        val view = saver ?: return
+        saver = null
+        (view.parent as? ViewGroup)?.removeView(view)
+        val back = preSaverFocus
+        preSaverFocus = null
+        if (back != null && back.isAttachedToWindow && back.isShown) back.requestFocus()
+        hideSystemUi()
     }
 
     /** 焦点是否在某个视图树里。 */
