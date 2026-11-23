@@ -1,0 +1,32 @@
+Repository: https://github.com/hzxs163/radio
+Description: RoamDial 本地复刻 — 随机收听世界电台（GitHub Pages 静态版）
+Default branch: main
+Created at: 2026-10-18T09:30:08Z
+Audited commit: 841261d82f495dde8fafe84525b196e6be3f6763
+Audited commit date: 2026-11-19T10:08:31Z
+Audited commit subject: chore(data): 每日数据更新 2026-11-19
+GitHub API license field: null
+Repository license/NOTICE/README files at commit: none found
+
+Daily refresh behavior:
+- Primary source: https://roamdial.com/api/globe?part=core&r=cn
+- Primary source: https://roamdial.com/api/globe?part=rest&r=cn
+- Primary source: https://roamdial.com/land-dots.json
+- Fallback source: radio-browser.info
+- Workflow file SHA-256: 7cce8bf2f0b2ff39c46bdb7b1e911a54a40d1c7583c13c08f05c040840bde468
+
+Audited data snapshot:
+- Path in upstream: backups/2026-10-29/
+- api_core_cn.json SHA-256: af6acbe130d5613aacbc7e70dbb215faf6b069e3bdc88267fe2f1a42f8022f21
+- api_rest.json SHA-256: 48e441a48b9ccf1816560feb2112f92ca46954367bb4a300474fb51e2e22667c
+- land-dots.json SHA-256: 5d7c482f927a5ed2416ff8a940f479be362e60e0d3de04542b94e09f113d8d68
+- Metadata: rg=cn, v=1, builtAt=2026-10-28T02:31:31.677Z, n=33583
+
+Re-run result:
+- The four Citywave directory files were byte-identical to a temporary rebuild from this snapshot.
+
+Flag source:
+- lipis/flag-icons tag: v7.5.0
+- Commit: 7aa5b2bdddd570ece62c812c0cb588ccdc099e2e
+- Match: 241/241 SVG files byte-identical
+- License: MIT

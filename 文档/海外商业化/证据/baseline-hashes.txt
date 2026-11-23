@@ -1,0 +1,40 @@
+Audit date: 2026-11-20
+Workspace: /Users/fan/code/我的项目/Citywave
+
+APK:
+bdaf24b1176be8ce0964e91ec93e214615132442a332b681c159925c68e4750f  Citywave/app/build/outputs/apk/release/app-release.apk
+Size: 9547038 bytes
+Modified: 2026-10-30 17:44:58
+Signature: v2 valid; v1=false; v3=false
+Certificate subject: C=US, O=Android, CN=Android Debug
+Certificate SHA-256: 006a41c2a75d148cccc29d6b8d0005c67b95c7795d6ddcd82c989f5b9407b686
+
+Directory data:
+5eb730878ffb85a1c0db1abf14bae3616b0189e3b013945bdb204dfa7dcb0878  Citywave/app/src/main/assets/data/index.json
+f7a460d6b87d1fb0eecf436a91bc9c6148341a1c72709b589a444f815a94ace6  Citywave/app/src/main/assets/data/cities.json
+c443fb837fbb6aa0a1fb9c42508ad9b62dc991268f0f77f2919349bcbd68e6ae  Citywave/app/src/main/assets/data/catalog.bin
+24f0a2ad13e028a5560d93b3e2b7128bb46d53aa3335982942a45b4ce6c367f6  Citywave/app/src/main/assets/data/strings.bin
+
+Geo and map:
+dfc7c783c4a7c02b002ce9ed96f52509d21720ca92fd339e23ec92fd3cf3382f  Citywave/app/src/main/assets/data/country_geo.json
+640e1bc2227d27ebd5b39447096d73d0c25ce869069a149e75de5795809141ee  Citywave/app/src/main/assets/data/map_dots.b64
+
+Fonts:
+5b3f5cd5ba05663ce57bddac5ecce22bb18cef83ac573b699458ad8cdf28b27f  Citywave/app/src/main/res/font/noto_sans_sc_bold.ttf
+41abe4ab1e768e47c1f459901197ead8e9dbb0bacac43293800e4d432675a97e  Citywave/app/src/main/res/font/noto_sans_sc_medium.ttf
+eb1c96fb8f402fb5c8023f7c1aa7f0c76bccf8d4316aac3c2c216c98fb74ea49  Citywave/app/src/main/res/font/noto_sans_sc_regular.ttf
+
+Aggregate manifests (sorted file paths, per-file SHA-256 lines):
+9878a1841609aa889e5c781c5477e87e79a4c43c446b86cd45f0b11f02752874  app/src/main/java
+f7b689a1eb8fcf56e1d419f73226eb193030599587399b1b1a26982b57e9291a  app/src/main/res
+f72c7d84d17d9111013f300375acafe6230af56570e21fc7df7d6ea93664e15d  app/src/main/assets
+
+Dataset metadata:
+v=1
+builtAt=2026-10-28T02:31:31.677Z
+total=33583
+hls=2669
+countries=215
+genres=11
+langs=99
+cities=2942
