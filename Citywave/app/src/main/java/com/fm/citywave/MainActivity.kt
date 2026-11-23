@@ -28,6 +28,7 @@ import com.fm.citywave.model.Station
 import com.fm.citywave.player.MediaButtons
 import com.fm.citywave.player.PlaybackService
 import com.fm.citywave.player.PlayerController
+import com.fm.citywave.player.PlayerState
 import com.fm.citywave.ui.Backdrop
 import com.fm.citywave.ui.C
 import com.fm.citywave.ui.Glyph
@@ -36,6 +37,7 @@ import com.fm.citywave.ui.Overlay
 import com.fm.citywave.ui.Screen
 import com.fm.citywave.ui.ScreenHost
 import com.fm.citywave.ui.Shell
+import com.fm.citywave.ui.SignalMapView
 import com.fm.citywave.ui.TopBar
 import com.fm.citywave.ui.Ui
 import com.fm.citywave.ui.W
@@ -83,6 +85,7 @@ class MainActivity : Activity(), Shell {
     private lateinit var topBar: TopBar
     private lateinit var nowBar: NowBar
     private lateinit var tools: ToolsMenu
+    private lateinit var signalMap: SignalMapView
 
     private var hint = ""
     private var uiReady = false
@@ -192,6 +195,15 @@ class MainActivity : Activity(), Shell {
         rootBox.addView(Backdrop(this), FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
+        // 首页右侧的全球电台信号地图：只做氛围，不接收焦点
+        signalMap = SignalMapView(this).apply {
+            isFocusable = false
+            isClickable = false
+            visibility = View.GONE
+        }
+        rootBox.addView(signalMap, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
 
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -286,7 +298,25 @@ class MainActivity : Activity(), Shell {
         val onHome = tag == null || tag == "home"
         nowBar.visibility = if (onHome) View.GONE else View.VISIBLE
         topBar.setSection(if (onHome) null else sectionTitle(tag!!))
+        syncSignalMap(onHome)
         host.current?.onChromeChanged()
+    }
+
+    /** 信号地图只在首页出现；播放时发射电波，暂停/未播时静止。 */
+    private fun syncSignalMap(onHome: Boolean) {
+        val st = player.current ?: lastStationOrNull
+        // 没有电台时也铺底图：右侧不至于空着，只是没有橙色信号点
+        signalMap.visibility = if (onHome) View.VISIBLE else View.GONE
+        if (!onHome) {
+            signalMap.setPlaying(false)
+            return
+        }
+        signalMap.setStation(st?.cc)
+        val state = player.state
+        signalMap.setPlaying(
+            st != null && player.current != null &&
+                (state == PlayerState.LIVE || state == PlayerState.CONNECTING)
+        )
     }
 
     private fun sectionTitle(tag: String): String = when {
