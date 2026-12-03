@@ -9,7 +9,7 @@ Kotlin + Android View + media3/ExoPlayer 的 TCL 电视原生实现，替换掉�
 
 | 文件 | 说明 |
 | --- | --- |
-| `app/build/outputs/apk/release/app-release.apk` | 构建产物，当前用 Android Debug 签名（原 `RoamDial TV` 签名密钥已改名），`3.1.0 (versionCode 4)` |
+| `app/build/outputs/apk/release/app-release.apk` | 构建产物，当前用 Android Debug 签名，`3.1.0 (versionCode 4)` |
 | `app/src/main` | 完整源码 |
 
 APK 不含任何 `.so`，与 CPU 架构无关，32 位电视可直接装。
@@ -51,7 +51,7 @@ U 盘方式：把 APK 拷到 U 盘根目录，在电视文件管理器里打开�
 ## 行为说明
 
 - 后台播放：播放器在 `MediaSessionService` 里，按 Home 后继续播，通知栏可暂停。
-- 数据全部内置：`assets/data/` 为 33,583 台 / 215 国 / 11 类型 / 99 语言的定长目录 + 字符串池，
+- 数据全部内置：`assets/data/` 为 15,844 台 / 205 国 / 11 类型 / 99 语言的定长目录 + 字符串池，
   启动只解析 19KB 的 `index.json`，目录用 mmap，冷启动不碰 4MB 原始 JSON。
 - 收藏 / 最近 / 上次电台 / 上次国家 / 排序 / 筛选存在 SharedPreferences（`citywave`），卸载才会清。
 - 随机听优先级：已探 CORS 且码率 ≥128k（或未知）→ 热度 ≥3 → 全量兜底。
@@ -74,11 +74,11 @@ Citywave/app/src/main/java/com/fm/citywave/
 
 ## 数据重新生成
 
-脚本默认从 `../../work/web-src/` 读取原始快照（该目录不在本仓库内，需要先补齐）：
+电台目录直接从公开的 Radio Browser API 独立拉取并构建，不依赖外部快照目录：
 
 ```sh
-python3 tools/build_data.py     # assets/data/*（index.json / catalog.bin / strings.bin / cities.json）
-python3 tools/build_flags.py    # assets/flags/*.png（无头 Chrome 渲染 SVG 后切片）
+python3 tools/build_data.py     # 直接拉取 Radio Browser 并生成 assets/data/*（index.json / catalog.bin / strings.bin / cities.json）
+python3 tools/build_flags.py --src <flag-icons-svg-dir>  # 从官方 lipis/flag-icons SVG 渲染 assets/flags/*.png
 python3 tools/build_fonts.py    # res/font/noto_sans_sc_*.ttf（含界面用字，勿漏跑）
 ```
 

@@ -34,7 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="tools/fontsrc/NotoSansSC.ttf")
     ap.add_argument("--data", default="app/src/main/assets/data")
-    ap.add_argument("--design", default="../../outputs/Citywave-handoff/设计稿-可双击打开.html")
+    ap.add_argument("--design", default="", help="Optional extra HTML/text file to scan for glyphs")
     ap.add_argument("--out", default="app/src/main/res/font")
     args = ap.parse_args()
 
@@ -44,9 +44,10 @@ def main():
         p = Path(args.data) / name
         if p.exists():
             chars |= set(p.read_text(encoding="utf-8"))
-    design = Path(args.design)
-    if design.exists():
-        chars |= set(design.read_text(encoding="utf-8", errors="ignore"))
+    if args.design:
+        design = Path(args.design)
+        if design.is_file():
+            chars |= set(design.read_text(encoding="utf-8", errors="ignore"))
 
     # 界面文案写在 Kotlin / strings.xml 里，一并扫进来，避免上新文案后出现方块字。
     for path in Path("app/src/main/java").rglob("*.kt"):

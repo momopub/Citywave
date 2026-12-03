@@ -148,7 +148,7 @@ class MainActivity : Activity(), Shell {
                     buildUi()
                 }
             }
-        }, "rd-data").start()
+        }, "citywave-data").start()
     }
 
     // -------------------------------------------------------------- 启动画面

@@ -60,7 +60,7 @@ class PlaybackService : MediaSessionService() {
 
         setMediaNotificationProvider(
             DefaultMediaNotificationProvider.Builder(this)
-                .setChannelId("rd_playback")
+                .setChannelId(CHANNEL_ID)
                 .setChannelName(R.string.playback_channel)
                 .setNotificationId(1001)
                 .build()
@@ -219,7 +219,7 @@ class PlaybackService : MediaSessionService() {
 
     private companion object {
         const val TAG = "CitywaveSvc"
-        const val CHANNEL_ID = "rd_playback"
+        const val CHANNEL_ID = "citywave_playback"
         /** 给界面留出开始缓冲的时间，超过它还没在播就当作没人接手。 */
         const val FOREGROUND_GRACE_MS = 3_500L
     }

@@ -21,7 +21,7 @@ COLS, CELL_W, CELL_H = 16, 160, 120
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="../../work/web-src/flags")
+    ap.add_argument("--src", required=True, help="官方 lipis/flag-icons 的 flags/4x3 SVG 目录路径")
     ap.add_argument("--out", default="app/src/main/assets/flags")
     args = ap.parse_args()
 

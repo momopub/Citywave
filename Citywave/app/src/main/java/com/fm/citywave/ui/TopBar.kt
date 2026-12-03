@@ -116,34 +116,33 @@ class TopBar(
     }
 }
 
-/** Logo 画成一个带缺口的橙色渐变环，和设计稿的图形标一致。 */
+/** Citywave 声波律动 Logo（五段垂直音柱，蓝绿渐变）。 */
 class LogoMark(context: Context) : View(context) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
     }
-    private val rect = RectF()
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         paint.shader = LinearGradient(
             0f, 0f, w.toFloat(), h.toFloat(),
-            intArrayOf(0xFFFF9A6B.toInt(), 0xFFFF6947.toInt(), 0xFFE23F22.toInt()),
+            intArrayOf(0xFF3E7BFA.toInt(), 0xFF35C08B.toInt(), 0xFFF4F7FF.toInt()),
             null, Shader.TileMode.CLAMP
         )
     }
 
     override fun onDraw(canvas: Canvas) {
-        val stroke = width * 0.20f
-        paint.strokeWidth = stroke
-        val inset = stroke / 2f + width * 0.02f
-        rect.set(inset, inset, width - inset, height - inset)
-        // 缺一个口的环 + 一小段内侧弧，读起来像旋转的「R」
-        canvas.drawArc(rect, -52f, 296f, false, paint)
-        val inner = RectF(rect)
-        val i = width * 0.20f
-        inner.inset(i, i)
-        paint.strokeWidth = stroke * 0.6f
-        canvas.drawArc(inner, 40f, 96f, false, paint)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        val cy = h * 0.5f
+        paint.strokeWidth = w * 0.12f
+        val heights = floatArrayOf(0.28f, 0.58f, 0.84f, 0.58f, 0.28f)
+        val xs = floatArrayOf(0.16f, 0.33f, 0.50f, 0.67f, 0.84f)
+        for (i in heights.indices) {
+            val x = w * xs[i]
+            val half = h * heights[i] * 0.5f
+            canvas.drawLine(x, cy - half, x, cy + half, paint)
+        }
     }
 }

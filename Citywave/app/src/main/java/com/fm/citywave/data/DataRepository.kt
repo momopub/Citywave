@@ -154,7 +154,7 @@ class DataRepository(context: Context) {
     private var nameIndex: Array<String>? = null
 
     /**
-     * 台名索引：33,583 条只建一次（约 200~500ms），之后每敲一个字只是扫字符串。
+     * 台名索引：全量只建一次（约 100~300ms），之后每敲一个字只是扫字符串。
      * 放在启动线程里预热，避免第一次搜索时卡一下。
      */
     fun warmSearch() {
@@ -295,7 +295,7 @@ class DataRepository(context: Context) {
         return sortedByHeat(out)
     }
 
-    /** 随机听：优先选「已探 CORS + 码率够」的，其次热度 ≥3，最后兜底全量。 */
+    /** 随机听：优先选「高可用 HTTPS + 码率够」的，其次热度 ≥3，最后兜底全量。 */
     fun random(f: Filters): Station? {
         val t1 = ArrayList<Int>()
         val t2 = ArrayList<Int>()

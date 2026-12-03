@@ -1,7 +1,33 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#101F1D" android:pathData="M0,0h108v108h-108z" />
-    <path android:fillColor="#00000000" android:strokeColor="#F5F1E8" android:strokeWidth="5" android:strokeLineCap="round"
-        android:pathData="M32,39Q17,54 32,69M76,39Q91,54 76,69M40,46Q32,54 40,62M68,46Q76,54 68,62" />
-    <path android:fillColor="#F36B45" android:pathData="M54,44a10,10 0,1 0,0 20a10,10 0,1 0,0 -20" />
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Citywave 深海蓝底 -->
+    <path
+        android:fillColor="#0A1730"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- 柔和内圆光晕 -->
+    <path
+        android:fillColor="#132952"
+        android:pathData="M54,18a36,36 0,1 0,0 72a36,36 0,1 0,0 -72z" />
+    <!-- Citywave 五段声波律动标 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3E7BFA"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M30,47v14M78,47v14" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35C08B"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M42,36v36M66,36v36" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4F7FF"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M54,28v52" />
 </vector>
